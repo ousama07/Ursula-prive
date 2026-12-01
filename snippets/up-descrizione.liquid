@@ -1,0 +1,98 @@
+{%- comment -%}
+  ÚRSULA PRIVÉE · DESCRIPCION Y VENTAJAS EN DESPLEGABLES
+
+  Dos desplegables, uno debajo del otro, al final de la ficha:
+    1. "Descrizione"  -> la descripcion del producto.
+    2. "I vantaggi di Úrsula Privée" -> las ventajas de la tienda.
+
+  Los dos empiezan cerrados y se abren con el +. Se pueden tener los dos
+  abiertos a la vez. Van con <details>, asi que funcionan sin JavaScript.
+
+  LA DESCRIPCION: se quita la tabla "Guida alle taglie" si viene dentro
+  del texto, porque esa tabla ya sale en su propia ventana desde el
+  enlace que hay al lado de TAGLIA (snippet up-size-guide).
+
+  PARA CAMBIAR LAS VENTAJAS: edita la lista de abajo. Cuidado con lo que
+  se promete: lo que hay escrito coincide con las FAQ de la ficha y con
+  la pagina de envios y devoluciones.
+{%- endcomment -%}
+{%- liquid
+  assign up_d = closest.product.description
+  assign up_parts = up_d | split: '<p><strong>Guida alle taglie'
+  assign up_out = up_parts[0]
+  if up_parts.size > 1
+    assign up_rest = up_parts[1] | split: '</table>'
+    assign up_tail = up_rest[1] | strip
+    assign up_start = up_tail | slice: 0, 7
+    if up_start == '<p><em>'
+      assign up_note = up_tail | split: '</p>' | first | append: '</p>'
+      assign up_tail = up_tail | remove_first: up_note
+    endif
+    assign up_out = up_out | append: up_tail
+  endif
+-%}
+
+<div class="up-acc">
+
+  {%- if up_out != blank -%}
+    <details class="up-acc__i">
+      <summary class="up-acc__s">
+        <span>Descrizione</span>
+        <i class="up-acc__x" aria-hidden="true"></i>
+      </summary>
+      <div class="up-acc__b rte up-desc">{{ up_out }}</div>
+    </details>
+  {%- endif -%}
+
+  <details class="up-acc__i">
+    <summary class="up-acc__s">
+      <span>I vantaggi di Úrsula Privée</span>
+      <i class="up-acc__x" aria-hidden="true"></i>
+    </summary>
+    <div class="up-acc__b">
+      <ul class="up-acc__v">
+        <li><strong>Spedizione gratuita</strong> in tutta Italia, senza minimo d'ordine.</li>
+        <li><strong>Consegna a partire da 7 giorni.</strong> Appena il pacco parte ti arriva via email il numero di tracciamento, per seguirlo passo passo.</li>
+        <li><strong>30 giorni per cambiare idea.</strong> Hai un mese da quando ricevi l'ordine per restituire il capo, non indossato e con le sue etichette. Le spese del reso sono a carico della cliente; se il capo arriva difettoso o sbagliato, le sosteniamo noi.</li>
+        <li><strong>Rimborso entro 14 giorni</strong> sullo stesso metodo di pagamento che hai usato.</li>
+        <li><strong>Pagamento sicuro</strong> con Visa, Mastercard, American Express, Apple Pay e Google Pay.</li>
+        <li><strong>Assistenza in italiano.</strong> Scrivici e ti rispondiamo noi, senza robot di mezzo.</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
+
+<style>
+.up-acc{margin:22px 0 4px;border-top:1px solid #e3dbd0}
+.up-acc__i{border-bottom:1px solid #e3dbd0}
+
+.up-acc__s{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 2px;cursor:pointer;list-style:none;
+  font-size:15px;font-weight:600;letter-spacing:.01em;color:#1c1a17}
+.up-acc__s::-webkit-details-marker{display:none}
+.up-acc__s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
+.up-acc__s:hover{color:#6f655c}
+
+/* El signo + que se convierte en - al abrir */
+.up-acc__x{position:relative;flex:none;width:14px;height:14px;color:currentColor}
+.up-acc__x::before,.up-acc__x::after{content:'';position:absolute;background:currentColor;
+  border-radius:2px;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.up-acc__x::before{top:6.25px;left:0;width:14px;height:1.5px}
+.up-acc__x::after{left:6.25px;top:0;width:1.5px;height:14px}
+.up-acc__i[open] .up-acc__x::after{transform:scaleY(0)}
+
+.up-acc__b{padding:0 2px 20px;font-size:14px;line-height:1.65;color:#4a433c}
+.up-acc__b > :first-child{margin-top:0}
+.up-acc__b > :last-child{margin-bottom:0}
+
+.up-acc__v{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.up-acc__v li{display:flex;align-items:baseline;gap:10px}
+.up-acc__v li strong{color:#1c1a17;font-weight:600}
+.up-acc__v li::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
+  background:#c0b6a8;transform:translateY(-2px)}
+
+@media(prefers-reduced-motion:reduce){
+  .up-acc__x::before,.up-acc__x::after{transition:none}
+}
+</style>
