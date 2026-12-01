@@ -1126,7 +1126,8 @@
         "gap": 28,
         "padding-block-start": 56,
         "padding-block-end": 72
-      }
+      },
+      "disabled": true
     },
     "up_story": {
       "type": "media-with-content",
