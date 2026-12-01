@@ -1,5 +1,5 @@
 {%- comment -%}
-  ÚRSULA PRIVÉE · BARRA PRE-BLACK FRIDAY
+  ÚRSULA PRIVÉE · BARRA POST-BLACK FRIDAY
 
   Barra negra a todo lo ancho, entre la barra de anuncios y el encabezado.
 
@@ -26,7 +26,7 @@
   <div class="upbf-w">
 
     <div class="upbf-brand">
-      <span class="upbf-pre">PRE-BLACK</span>
+      <span class="upbf-pre">POST-BLACK</span>
       <span class="upbf-fri">Friday</span>
     </div>
 
@@ -89,10 +89,12 @@
 .upbf-sep{font-size:clamp(15px,2.2vw,34px);font-weight:700;line-height:1;color:var(--rojo);
   align-self:flex-start;margin-top:clamp(1px,.2vw,4px)}
 
-/* Movil: PRE-BLACK sobre Friday, como en el original */
+/* Movil: POST-BLACK sobre Friday, como en el original.
+   El espaciado entre letras se aprieta porque POST-BLACK tiene una
+   letra mas que PRE-BLACK y la barra va justa a 375 px. */
 @media(max-width:749px){
   .upbf-brand{flex-direction:column;align-items:flex-start;gap:1px}
-  .upbf-pre{letter-spacing:.08em}
+  .upbf-pre{letter-spacing:.04em}
   .upbf-w{gap:10px;padding:8px 10px}
   .upbf-lbl{display:none}
 }
