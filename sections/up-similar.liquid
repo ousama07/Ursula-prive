@@ -16,8 +16,16 @@
   partida cada hora para que no salgan siempre los mismos.
 
   RELLENO: si la categoria tiene pocos productos, el carrusel se completa
-  con la coleccion de reserva y despues con el resto del catalogo, hasta
+  con una categoria hermana (por ejemplo capispalla <-> giacche), luego con
+  la coleccion de reserva y por ultimo con el resto del catalogo, hasta
   llegar al numero de productos. En las fichas de producto son minimo 24.
+
+  SECCION (HOMBRE / MUJER): el relleno NUNCA cruza de seccion. Se mira si
+  el producto que se esta viendo pertenece a la coleccion 'uomo'; si
+  pertenece, solo se recomiendan prendas de 'uomo', y si no pertenece,
+  solo se recomiendan prendas que no esten en 'uomo'. Asi en la ficha de
+  una chaqueta de mujer no se cuelan chaquetas de hombre aunque haya que
+  tirar del catalogo entero para llenar el carrusel.
 {%- endcomment -%}
 
 {% liquid
@@ -44,8 +52,10 @@
         assign ups_col = collections['vestidos']
       when 'capispalla'
         assign ups_col = collections['capispalla']
+        assign ups_col2 = collections['americanas']
       when 'giacche'
         assign ups_col = collections['americanas']
+        assign ups_col2 = collections['capispalla']
       when 'completi'
         assign ups_col = collections['completi-3-pezzi']
         if ups_col.products_count < 2
@@ -67,6 +77,15 @@
     assign ups_col = section.settings.fallback_collection
   endif
 
+  # Seccion del producto que se esta viendo: hombre si esta en 'uomo'.
+  assign ups_hombre = false
+  for ups_c0 in ups_cur.collections
+    if ups_c0.handle == 'uomo'
+      assign ups_hombre = true
+      break
+    endif
+  endfor
+
   assign ups_max = section.settings.max_products
   # En las fichas de producto el carrusel siempre va lleno: minimo 24.
   if ups_cur != blank
@@ -74,9 +93,10 @@
   endif
   assign ups_fb = section.settings.fallback_collection
 
-  # Rondas de relleno: 1 = la coleccion elegida, 2 = la de reserva,
-  # 3 = el catalogo entero. En modo estricto solo se hace la primera.
-  assign ups_rounds = 3
+  # Rondas de relleno: 1 = la coleccion elegida, 2 = la categoria
+  # hermana, 3 = la de reserva, 4 = el catalogo entero. En modo estricto
+  # solo se hace la primera.
+  assign ups_rounds = 4
   if ups_strict
     assign ups_rounds = 1
   endif
@@ -162,6 +182,9 @@
               assign ups_src = ups_col
               assign ups_src_off = ups_off
             when 2
+              assign ups_src = ups_col2
+              assign ups_src_off = 0
+            when 3
               assign ups_src = ups_fb
               assign ups_src_off = 0
             else
@@ -173,6 +196,17 @@
           {% for ups_p in ups_src.products offset: ups_src_off limit: 50 %}
             {%- if ups_n >= ups_max %}{% break %}{% endif -%}
             {%- unless ups_p.available -%}{% continue %}{%- endunless -%}
+            {%- liquid
+              # No cruzar de seccion: hombre con hombre, mujer con mujer.
+              assign ups_p_h = false
+              for ups_c in ups_p.collections
+                if ups_c.handle == 'uomo'
+                  assign ups_p_h = true
+                  break
+                endif
+              endfor
+            -%}
+            {%- if ups_p_h != ups_hombre -%}{% continue %}{%- endif -%}
             {%- assign ups_key = ',' | append: ups_p.id | append: ',' -%}
             {%- unless ups_seen contains ups_key -%}
               {%- if ups_n > 0 %}<!--@list/split-->{% endif -%}
