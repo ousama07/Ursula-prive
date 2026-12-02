@@ -1,0 +1,104 @@
+{%- comment -%}
+  ÚRSULA PRIVÉE · COZYHEAT · COMO FUNCIONA (el mecanismo)
+
+  Tres bloques de imagen + texto alternados, como en la referencia:
+  primero el argumento central del producto, luego el material, luego
+  el uso. Es la parte que explica POR QUE esto no es una manta mas.
+
+  Las fotos son las del propio producto, subidas al CDN de la tienda.
+  No se usan las infografias del proveedor porque llevan el texto en
+  ingles incrustado.
+{%- endcomment -%}
+{%- liquid
+  assign cdn = 'https://cdn.shopify.com/s/files/1/1041/5816/7375/files/'
+-%}
+
+<section class="up-mec">
+
+  <header class="up-mec__h">
+    <h2>Indossala. Accendila. <em>Dimentica il freddo.</em></h2>
+    <p>Non è una coperta che aspetta il tuo calore. È una coperta che te lo dà.</p>
+  </header>
+
+  <div class="up-mec__r">
+    <div class="up-mec__img">
+      <img src="{{ cdn }}IMG-0065.webp?v=1796236799&width=900"
+        alt="Donna avvolta nella mantella riscaldata CozyHeat color cipria"
+        width="900" height="900" loading="lazy">
+    </div>
+    <div class="up-mec__txt">
+      <h3>Il calore arriva dove entra il freddo</h3>
+      <p>La fascia riscaldante corre sulle spalle e lungo la schiena, cioè
+      dove senti freddo per primo quando stai ferma sul divano o alla
+      scrivania.</p>
+      <p>Scegli tu quanto: <strong>35°</strong> per tenere il tepore,
+      <strong>45°</strong> per le sere d'inverno, <strong>55°</strong> per
+      quando rientri infreddolita. Si cambia con il pulsante sul petto,
+      senza alzarti.</p>
+    </div>
+  </div>
+
+  <div class="up-mec__r up-mec__r--rev">
+    <div class="up-mec__img">
+      <img src="{{ cdn }}6776ef5c-ec93-41ca-9669-b43631632418.jpg?v=1796236800&width=900"
+        alt="Dettaglio del tessuto: maglia waffle all'esterno e pile morbido all'interno"
+        width="900" height="900" loading="lazy">
+    </div>
+    <div class="up-mec__txt">
+      <h3>Due tessuti, due lavori</h3>
+      <p>Fuori una maglia waffle, quella che tiene la forma e non fa le
+      palline. Dentro un pile fitto, che è la parte che tocca la pelle.</p>
+      <p>Il calore resta tra i due strati invece di disperdersi nella
+      stanza. È la differenza fra scaldare te e scaldare tutta la casa.</p>
+    </div>
+  </div>
+
+  <div class="up-mec__r">
+    <div class="up-mec__img">
+      <img src="{{ cdn }}1ecb7848a48da9fe8b5849a73e3a65b8.png?v=1796236800&width=900"
+        alt="La mantella CozyHeat piegata in tre colori e indossata"
+        width="900" height="900" loading="lazy">
+    </div>
+    <div class="up-mec__txt">
+      <h3>Si chiude con la zip. Le mani restano libere</h3>
+      <p>Chiusa è una mantella: tieni la tazza, il libro o il telefono
+      senza che ti scivoli dalle spalle. Aperta è una coperta da
+      150 x 80 cm che ti copre fino alle ginocchia.</p>
+      <p>Si alimenta via USB, quindi va con il power bank, con il computer,
+      con la presa a muro o con il caricabatterie dell'auto. Si piega e
+      sta in borsa.</p>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.up-mec{max-width:1100px;margin:0 auto;padding:8px 20px 4px}
+
+.up-mec__h{text-align:center;max-width:620px;margin:0 auto 38px}
+.up-mec__h h2{margin:0 0 10px;font-size:clamp(25px,3.4vw,40px);line-height:1.15;
+  font-weight:500;letter-spacing:-.01em;color:#1c1a17}
+.up-mec__h h2 em{font-style:italic}
+.up-mec__h p{margin:0;font-size:15px;line-height:1.55;color:#6f655c}
+
+.up-mec__r{display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:clamp(20px,4vw,56px);margin-bottom:clamp(32px,5vw,64px)}
+.up-mec__r:last-child{margin-bottom:8px}
+.up-mec__r--rev .up-mec__img{order:2}
+
+.up-mec__img{border-radius:14px;overflow:hidden;background:#f3efe9}
+.up-mec__img img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+
+.up-mec__txt h3{margin:0 0 12px;font-size:clamp(19px,2.2vw,26px);line-height:1.25;
+  font-weight:600;color:#1c1a17}
+.up-mec__txt p{margin:0 0 11px;font-size:15px;line-height:1.65;color:#4a433c}
+.up-mec__txt p:last-child{margin-bottom:0}
+.up-mec__txt strong{color:#1c1a17;font-weight:600}
+
+@media(max-width:749px){
+  .up-mec{padding:4px 16px}
+  .up-mec__h{margin-bottom:26px}
+  .up-mec__r{grid-template-columns:1fr;gap:16px;margin-bottom:38px}
+  .up-mec__r--rev .up-mec__img{order:0}
+}
+</style>

@@ -1,0 +1,93 @@
+{%- comment -%}
+  ÚRSULA PRIVÉE · COZYHEAT · DESPLEGABLES DE LA CAJA DE COMPRA
+
+  Tres desplegables justo debajo del boton de comprar, como en la
+  referencia: devolucion, envio y materiales. Son los que resuelven las
+  dudas que frenan el "anadir al carrito".
+
+  Lo que prometen coincide con las FAQ de la ficha y con la pagina de
+  envios y devoluciones: el reso lo paga la clienta salvo capo
+  difettoso. No decir "reso gratuito" aqui.
+{%- endcomment -%}
+
+<div class="up-gar">
+
+  <details class="up-gar__i">
+    <summary class="up-gar__s">
+      <span>30 giorni per cambiare idea</span>
+      <i class="up-gar__x" aria-hidden="true"></i>
+    </summary>
+    <div class="up-gar__b">
+      <p>Hai 30 giorni da quando ricevi l'ordine per restituirla. Deve
+      tornare come l'hai ricevuta, con la sua confezione e le sue
+      etichette.</p>
+      <p>Le spese di spedizione del reso sono a carico della cliente. Se
+      arriva difettosa o non è quella che hai ordinato, le sosteniamo
+      noi: scrivici e ce ne occupiamo.</p>
+      <p>Il rimborso arriva entro 14 giorni, sullo stesso metodo di
+      pagamento che hai usato.</p>
+    </div>
+  </details>
+
+  <details class="up-gar__i">
+    <summary class="up-gar__s">
+      <span>Spedizione e consegna</span>
+      <i class="up-gar__x" aria-hidden="true"></i>
+    </summary>
+    <div class="up-gar__b">
+      <p>Spedizione gratuita in tutta Italia, senza minimo d'ordine.</p>
+      <p>La consegna parte da 7 giorni dalla conferma dell'ordine. Appena
+      il pacco lascia il magazzino ti arriva via email il numero di
+      tracciamento, così lo segui passo passo.</p>
+    </div>
+  </details>
+
+  <details class="up-gar__i">
+    <summary class="up-gar__s">
+      <span>Materiali e uso</span>
+      <i class="up-gar__x" aria-hidden="true"></i>
+    </summary>
+    <div class="up-gar__b">
+      <ul>
+        <li>Maglia waffle all'esterno, pile morbido all'interno.</li>
+        <li>Misure da aperta: 150 x 80 cm. Taglia unica.</li>
+        <li>Tre livelli di temperatura: 35°, 45° e 55°, con il pulsante
+        sul petto.</li>
+        <li>Alimentazione USB: power bank, computer, presa a muro o
+        caricabatterie dell'auto.</li>
+        <li>Protezione contro il surriscaldamento.</li>
+        <li>Stacca sempre il cavo prima di piegarla o di lavarla, e
+        segui le istruzioni che trovi nella confezione.</li>
+      </ul>
+    </div>
+  </details>
+
+</div>
+
+<style>
+.up-gar{margin:16px 0 4px;border-top:1px solid #e3dbd0}
+.up-gar__i{border-bottom:1px solid #e3dbd0}
+
+.up-gar__s{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 2px;cursor:pointer;list-style:none;
+  font-size:14px;font-weight:600;color:#1c1a17}
+.up-gar__s::-webkit-details-marker{display:none}
+.up-gar__s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
+.up-gar__s:hover{color:#6f655c}
+
+.up-gar__x{position:relative;flex:none;width:13px;height:13px;color:currentColor}
+.up-gar__x::before,.up-gar__x::after{content:'';position:absolute;background:currentColor;
+  border-radius:2px;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.up-gar__x::before{top:5.75px;left:0;width:13px;height:1.5px}
+.up-gar__x::after{left:5.75px;top:0;width:1.5px;height:13px}
+.up-gar__i[open] .up-gar__x::after{transform:scaleY(0)}
+
+.up-gar__b{padding:0 2px 16px;font-size:13.5px;line-height:1.6;color:#4a433c}
+.up-gar__b p{margin:0 0 9px}
+.up-gar__b p:last-child{margin-bottom:0}
+.up-gar__b ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+@media(prefers-reduced-motion:reduce){
+  .up-gar__x::before,.up-gar__x::after{transition:none}
+}
+</style>
