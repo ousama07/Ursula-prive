@@ -399,7 +399,10 @@
     },
     "lv_newsletter": {
       "type": "lv-newsletter",
-      "settings": {}
+      "settings": {
+        "heading": "Le tue prossime novità Úrsula Privée iniziano qui",
+        "button": "Mi iscrivo"
+      }
     }
   },
   "order": [
