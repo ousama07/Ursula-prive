@@ -1,0 +1,99 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Testimonios en vídeo vertical
+  ("Cliente verificata" + frase). Las tarjetas sin vídeo no se ven en
+  la tienda; en el editor aparecen como hueco.
+{%- endcomment -%}
+{%- liquid
+  assign visible = 0
+  for b in section.blocks
+    if b.settings.video != blank
+      assign visible = visible | plus: 1
+    endif
+  endfor
+-%}
+{%- if visible > 0 or request.design_mode -%}
+<div class="lv-vt" id="lvvt-{{ section.id }}">
+  <header class="lv-vt__h">
+    <h2>{{ section.settings.heading }}{% if section.settings.heading_2 != blank %}<br><em>{{ section.settings.heading_2 }}</em>{% endif %}</h2>
+  </header>
+  <div class="lv-vt__track">
+    {%- for b in section.blocks -%}
+      {%- if b.settings.video != blank or request.design_mode -%}
+        <article class="lv-vt__c" {{ b.shopify_attributes }}>
+          <div class="lv-vt__m">
+            {%- if b.settings.video != blank -%}
+              {{ b.settings.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '600x', class: 'lv-vt__v' }}
+              <button type="button" class="lv-vt__snd" data-snd aria-label="Attiva l'audio">🔈 {{ section.settings.sound_label }}</button>
+              <button type="button" class="lv-vt__play" data-play aria-label="Riproduci il video"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+            {%- else -%}
+              <span class="lv-vt__ph">Video verticale 9:16</span>
+            {%- endif -%}
+          </div>
+          <div class="lv-vt__info">
+            <p class="lv-vt__ver"><span aria-hidden="true">●</span> {{ b.settings.label }}</p>
+            {%- if b.settings.caption != blank -%}<p class="lv-vt__cap">{{ b.settings.caption }}</p>{%- endif -%}
+          </div>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+<script>
+  (function () {
+    var r = document.getElementById('lvvt-{{ section.id }}');
+    if (!r) return;
+    r.querySelectorAll('.lv-vt__c').forEach(function (c) {
+      var v = c.querySelector('video'), p = c.querySelector('[data-play]'), s = c.querySelector('[data-snd]');
+      if (!v) return;
+      function toggle() { if (v.paused) { r.querySelectorAll('video').forEach(function (o) { if (o !== v) o.pause(); }); v.play(); c.classList.add('is-playing'); } else { v.pause(); c.classList.remove('is-playing'); } }
+      p && p.addEventListener('click', toggle);
+      v.addEventListener('click', toggle);
+      s && s.addEventListener('click', function () { v.muted = !v.muted; s.classList.toggle('is-on', !v.muted); if (v.paused) toggle(); });
+    });
+  })();
+</script>
+{%- endif -%}
+
+<style>
+  .lv-vt{padding:clamp(32px,5vw,60px) 0;overflow:hidden}
+  .lv-vt__h{text-align:center;padding:0 16px;margin-bottom:clamp(20px,3vw,32px)}
+  .lv-vt__h h2{margin:0;font-size:clamp(26px,3.4vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  .lv-vt__h em{font-style:italic;color:#8c8c8c;font-weight:700}
+  .lv-vt__track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,20vw,260px);gap:16px;overflow-x:auto;padding:0 clamp(16px,4vw,48px);scroll-snap-type:x mandatory;scrollbar-width:none}
+  .lv-vt__track::-webkit-scrollbar{display:none}
+  .lv-vt__c{scroll-snap-align:center;border-radius:14px;overflow:hidden;background:#1d1d1d;color:#fff}
+  .lv-vt__m{position:relative;aspect-ratio:9/16;background:#2a2a2a}
+  .lv-vt__v,.lv-vt__m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .lv-vt__snd{position:absolute;top:10px;right:10px;z-index:2;padding:4px 9px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+  .lv-vt__play{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:54px;height:54px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#111;transform:translate(-50%,-50%);cursor:pointer;transition:opacity .2s}
+  .lv-vt__c.is-playing .lv-vt__play{opacity:0}
+  .lv-vt__ph{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#aaa;border:1.5px dashed #555;border-radius:14px}
+  .lv-vt__info{padding:10px 12px 14px}
+  .lv-vt__ver{margin:0;font-size:12px;font-weight:700}
+  .lv-vt__ver span{color:#3ccf7a;font-size:9px;vertical-align:middle}
+  .lv-vt__cap{margin:4px 0 0;font-size:12px;color:#cfcfcf;line-height:1.35}
+</style>
+
+{% schema %}
+{
+  "name": "Testimonios en vídeo (Luveon)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "CozyHeat nella vita di tutti i giorni." },
+    { "type": "text", "id": "heading_2", "label": "Título · segunda línea (gris)", "default": "Guarda le loro testimonianze." },
+    { "type": "text", "id": "sound_label", "label": "Texto del botón de sonido", "default": "Audio" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Vídeo",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Vídeo vertical" },
+        { "type": "text", "id": "label", "label": "Etiqueta", "default": "Cliente verificata" },
+        { "type": "text", "id": "caption", "label": "Frase" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonios en vídeo (Luveon)", "blocks": [ { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" } ] }]
+}
+{% endschema %}

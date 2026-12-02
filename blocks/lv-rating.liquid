@@ -1,0 +1,36 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Línea de valoración sobre el título
+  ★★★★★ Valutazione 4,8 «Eccellente» | +6.981 clienti
+{%- endcomment -%}
+<div class="lv-rating" {{ block.shopify_attributes }}>
+  <span class="lv-rating__stars" aria-hidden="true">
+    {%- for i in (1..5) -%}
+      <svg viewBox="0 0 24 24" width="16" height="16"><rect width="24" height="24" rx="2" fill="{{ block.settings.star_bg }}"/><path d="M12 4.6l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L4.8 9.8l5-.6z" fill="#fff"/></svg>
+    {%- endfor -%}
+  </span>
+  <span class="lv-rating__txt">{{ block.settings.text }}</span>
+  {%- if block.settings.customers != blank -%}
+    <span class="lv-rating__sep" aria-hidden="true">|</span>
+    <span class="lv-rating__txt">{{ block.settings.customers }}</span>
+  {%- endif -%}
+</div>
+
+<style>
+  .lv-rating{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;line-height:1.3;color:#3a3a3a}
+  .lv-rating__stars{display:inline-flex;gap:2px}
+  .lv-rating__stars svg{display:block}
+  .lv-rating__sep{color:#b9b9b9}
+</style>
+
+{% schema %}
+{
+  "name": "Valoración (estilo Luveon)",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "text", "label": "Texto de la nota", "default": "Valutazione 4,8 «Eccellente»" },
+    { "type": "text", "id": "customers", "label": "Texto de clientes", "default": "+6.981 clienti" },
+    { "type": "color", "id": "star_bg", "label": "Color de las estrellas", "default": "#e8a317" }
+  ],
+  "presets": [{ "name": "Valoración (estilo Luveon)" }]
+}
+{% endschema %}

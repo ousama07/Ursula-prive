@@ -1,0 +1,50 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · FAQ con cajas grises y flecha.
+{%- endcomment -%}
+<div class="lv-fq">
+  {%- if section.settings.heading != blank -%}<h2 class="lv-fq__h">{{ section.settings.heading }}</h2>{%- endif -%}
+  <div class="lv-fq__l">
+    {%- for b in section.blocks -%}
+      <details class="lv-fq__i" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ b.shopify_attributes }}>
+        <summary><span>{{ b.settings.question }}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="lv-fq__a rte">{{ b.settings.answer }}</div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+
+<style>
+  .lv-fq{max-width:640px;margin:0 auto;padding:clamp(32px,5vw,60px) 16px}
+  .lv-fq__h{margin:0 0 20px;font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.15}
+  .lv-fq__l{display:flex;flex-direction:column;gap:10px}
+  .lv-fq__i{background:#f2f2f2;border-radius:4px}
+  .lv-fq__i summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;list-style:none;cursor:pointer;font-size:14px;font-weight:700;color:#1d1d1d}
+  .lv-fq__i summary::-webkit-details-marker{display:none}
+  .lv-fq__i summary svg{flex:none;transition:transform .25s}
+  .lv-fq__i[open] summary svg{transform:rotate(180deg)}
+  .lv-fq__i summary:focus-visible{outline:2px solid #1d1d1d;outline-offset:2px}
+  .lv-fq__a{padding:0 16px 16px;font-size:13.5px;line-height:1.6;color:#444}
+  .lv-fq__a p{margin:0 0 8px}
+</style>
+
+{% schema %}
+{
+  "name": "FAQ (Luveon)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Tutto quello che devi sapere prima di scegliere" },
+    { "type": "checkbox", "id": "open_first", "label": "Primera pregunta abierta", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pregunta",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pregunta", "default": "Domanda" },
+        { "type": "richtext", "id": "answer", "label": "Respuesta", "default": "<p>Risposta</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ (Luveon)", "blocks": [ { "type": "question" }, { "type": "question" } ] }]
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Carrusel de reseñas con foto
+  (foto o antes/después, estrellas, título, texto, nombre y fecha).
+  Las tarjetas sin texto no se muestran en la tienda; en el editor
+  aparecen como hueco para rellenarlas.
+{%- endcomment -%}
+{%- liquid
+  assign visible = 0
+  for b in section.blocks
+    if b.settings.text != blank
+      assign visible = visible | plus: 1
+    endif
+  endfor
+-%}
+{%- if visible > 0 or request.design_mode -%}
+<div class="lv-rv" id="lvrv-{{ section.id }}" style="--lv-accent: {{ section.settings.accent }};">
+  <div class="lv-rv__w">
+    <header class="lv-rv__h">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="lv-rv__e">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+    </header>
+
+    <div class="lv-rv__track" data-track>
+      {%- for b in section.blocks -%}
+        {%- if b.settings.text != blank or request.design_mode -%}
+          <article class="lv-rv__c" {{ b.shopify_attributes }}>
+            <div class="lv-rv__img{% if b.settings.image_2 != blank %} lv-rv__img--pair{% endif %}">
+              {%- if b.settings.image != blank -%}
+                {{ b.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: b.settings.name, sizes: '(min-width: 750px) 33vw, 85vw' }}
+              {%- else -%}
+                <span class="lv-rv__ph">Foto della cliente</span>
+              {%- endif -%}
+              {%- if b.settings.image_2 != blank -%}
+                {{ b.settings.image_2 | image_url: width: 700 | image_tag: loading: 'lazy', alt: b.settings.name, sizes: '(min-width: 750px) 17vw, 42vw' }}
+              {%- endif -%}
+            </div>
+            <div class="lv-rv__stars" aria-label="{{ b.settings.stars }} su 5">
+              {%- for i in (1..5) -%}
+                <span class="{% if i > b.settings.stars %}is-off{% endif %}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 4.6l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L4.8 9.8l5-.6z" fill="#fff"/></svg></span>
+              {%- endfor -%}
+            </div>
+            <h3>{{ b.settings.title | default: 'Titolo della recensione' }}</h3>
+            <p class="lv-rv__t">{{ b.settings.text | default: 'Testo della recensione della cliente.' }}</p>
+            <footer><strong>{{ b.settings.name | default: 'Nome' }}</strong><span>{{ b.settings.date }}</span></footer>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="lv-rv__nav">
+      <button type="button" data-prev aria-label="Recensioni precedenti"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-next aria-label="Recensioni successive"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var r = document.getElementById('lvrv-{{ section.id }}');
+    if (!r) return;
+    var t = r.querySelector('[data-track]');
+    function step() { var c = t.querySelector('.lv-rv__c'); return c ? c.getBoundingClientRect().width + 24 : 300; }
+    r.querySelector('[data-prev]').addEventListener('click', function () { t.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    r.querySelector('[data-next]').addEventListener('click', function () { t.scrollBy({ left: step(), behavior: 'smooth' }); });
+  })();
+</script>
+{%- endif -%}
+
+<style>
+  .lv-rv{padding:clamp(36px,5vw,64px) 0 clamp(24px,3vw,40px);border-top:1px solid #ececec}
+  .lv-rv__w{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+  .lv-rv__h{text-align:center;margin-bottom:clamp(20px,3vw,32px)}
+  .lv-rv__e{margin:0 0 6px;font-size:14px;color:#333}
+  .lv-rv__h h2{margin:0;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+  .lv-rv__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+  .lv-rv__track::-webkit-scrollbar{display:none}
+  .lv-rv__c{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .lv-rv__img{position:relative;display:grid;grid-template-columns:1fr;aspect-ratio:1/0.95;overflow:hidden;background:#f3efe9}
+  .lv-rv__img--pair{grid-template-columns:1fr 1fr;gap:2px}
+  .lv-rv__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .lv-rv__ph{display:grid;place-items:center;font-size:13px;color:#9a8f83;border:1.5px dashed #d6ccbf}
+  .lv-rv__stars{display:flex;gap:2px;margin-top:6px}
+  .lv-rv__stars span{display:grid;place-items:center;width:18px;height:18px;background:#e8a317}
+  .lv-rv__stars span.is-off{background:#d9d9d9}
+  .lv-rv__c h3{margin:0;font-size:16px;font-weight:700;line-height:1.3}
+  .lv-rv__t{margin:0;font-size:14px;line-height:1.55;color:#444}
+  .lv-rv__c footer{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid #ececec;font-size:13px;color:#777}
+  .lv-rv__c footer strong{color:#1d1d1d}
+  .lv-rv__nav{display:flex;justify-content:center;gap:12px;margin-top:20px}
+  .lv-rv__nav button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #d6d6d6;background:#fff;color:#333;cursor:pointer}
+  @media (max-width:749px){.lv-rv__track{grid-auto-columns:84%;gap:16px}}
+</style>
+
+{% schema %}
+{
+  "name": "Reseñas con foto (Luveon)",
+  "tag": "section",
+  "class": "lv-rv-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Línea superior", "default": "Valutazione 4,8/5 dalle nostre clienti" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "+6.000 donne hanno scelto Úrsula Privée" },
+    { "type": "color", "id": "accent", "label": "Color", "default": "#6e1625" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Reseña",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto (o foto 'antes')" },
+        { "type": "image_picker", "id": "image_2", "label": "Segunda foto ('después', opcional)" },
+        { "type": "range", "id": "stars", "label": "Estrellas", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "textarea", "id": "text", "label": "Texto de la reseña" },
+        { "type": "text", "id": "name", "label": "Nombre" },
+        { "type": "text", "id": "date", "label": "Fecha" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reseñas con foto (Luveon)", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" } ] }]
+}
+{% endschema %}

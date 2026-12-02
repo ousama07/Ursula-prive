@@ -1,0 +1,89 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Comparativa
+  2 fotos con su pie + tabla "Benefici | Producto | Normale".
+{%- endcomment -%}
+<div class="lv-cp">
+  {%- if section.settings.heading != blank -%}<h2 class="lv-cp__h">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- liquid
+    assign show_imgs = request.design_mode
+    if section.settings.image_us != blank and section.settings.image_them != blank
+      assign show_imgs = true
+    endif
+  -%}
+  {%- if show_imgs -%}
+    <div class="lv-cp__imgs">
+      <figure class="is-us">
+        {%- if section.settings.image_us != blank -%}
+          {{ section.settings.image_us | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.caption_us }}
+        {%- else -%}<span class="lv-cp__ph">Foto del prodotto</span>{%- endif -%}
+        <figcaption>{{ section.settings.caption_us }}</figcaption>
+      </figure>
+      <figure>
+        {%- if section.settings.image_them != blank -%}
+          {{ section.settings.image_them | image_url: width: 800 | image_tag: loading: 'lazy', alt: section.settings.caption_them }}
+        {%- else -%}<span class="lv-cp__ph">Foto prodotto normale</span>{%- endif -%}
+        <figcaption>{{ section.settings.caption_them }}</figcaption>
+      </figure>
+    </div>
+  {%- endif -%}
+  <table class="lv-cp__t">
+    <thead><tr><th scope="col">{{ section.settings.col_label }}</th><th scope="col">{{ section.settings.col_us }}</th><th scope="col">{{ section.settings.col_them }}</th></tr></thead>
+    <tbody>
+      {%- for b in section.blocks -%}
+        <tr {{ b.shopify_attributes }}>
+          <td>{{ b.settings.label }}</td>
+          <td>{% if b.settings.us %}<span class="lv-cp__y" aria-label="Sì"></span>{% else %}<span class="lv-cp__n" aria-label="No">–</span>{% endif %}</td>
+          <td>{% if b.settings.them %}<span class="lv-cp__y" aria-label="Sì"></span>{% else %}<span class="lv-cp__n" aria-label="No">–</span>{% endif %}</td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .lv-cp{max-width:640px;margin:0 auto;padding:clamp(32px,5vw,60px) 16px}
+  .lv-cp__h{margin:0 0 clamp(18px,3vw,28px);text-align:center;font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.15}
+  .lv-cp__imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .lv-cp__imgs figure{margin:0;text-align:center}
+  .lv-cp__imgs img,.lv-cp__ph{display:block;width:100%;aspect-ratio:1/0.85;object-fit:cover;border-radius:2px}
+  .lv-cp__imgs .is-us img,.lv-cp__imgs .is-us .lv-cp__ph{outline:1.5px solid #1d1d1d;outline-offset:-1.5px}
+  .lv-cp__ph{display:grid;place-items:center;background:#f3efe9;color:#9a8f83;font-size:12px}
+  .lv-cp__imgs figcaption{margin-top:8px;font-size:13px;color:#333}
+  .lv-cp__t{width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e6e6e6;border-radius:6px;overflow:hidden;font-size:13.5px}
+  .lv-cp__t th,.lv-cp__t td{padding:12px 14px;text-align:left}
+  .lv-cp__t th{font-weight:700;font-size:12.5px;border-bottom:1px solid #e6e6e6}
+  .lv-cp__t th:not(:first-child),.lv-cp__t td:not(:first-child){width:70px;text-align:center}
+  .lv-cp__t tbody tr:nth-child(odd){background:#f4f4f4}
+  .lv-cp__y{display:inline-block;width:15px;height:15px;border-radius:3px;background:#1d1d1d;position:relative;vertical-align:middle}
+  .lv-cp__y::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .lv-cp__n{color:#8a8a8a}
+</style>
+
+{% schema %}
+{
+  "name": "Comparativa (Luveon)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "CozyHeat vs. coperta normale" },
+    { "type": "image_picker", "id": "image_us", "label": "Foto de tu producto" },
+    { "type": "text", "id": "caption_us", "label": "Pie de tu producto", "default": "Mantella riscaldata CozyHeat" },
+    { "type": "image_picker", "id": "image_them", "label": "Foto del producto normal" },
+    { "type": "text", "id": "caption_them", "label": "Pie del producto normal", "default": "Coperta normale" },
+    { "type": "text", "id": "col_label", "label": "Columna 1", "default": "Benefici" },
+    { "type": "text", "id": "col_us", "label": "Columna 2", "default": "CozyHeat" },
+    { "type": "text", "id": "col_them", "label": "Columna 3", "default": "Normale" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Fila",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Beneficio", "default": "Beneficio" },
+        { "type": "checkbox", "id": "us", "label": "Tu producto lo tiene", "default": true },
+        { "type": "checkbox", "id": "them", "label": "El normal lo tiene", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Comparativa (Luveon)", "blocks": [ { "type": "row" }, { "type": "row" }, { "type": "row" } ] }]
+}
+{% endschema %}

@@ -1,0 +1,147 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Bajo el título:
+  etiqueta de oferta, línea verde de servicio, 3 tarjetas de beneficio
+  y el banner de precio (oferta a la izquierda, precio a la derecha).
+  También coloca las 2 etiquetas encima de la foto principal.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign v = p.selected_or_first_available_variant
+  assign accent = block.settings.accent
+  assign saving = 0
+  if v.compare_at_price > v.price
+    assign saving = v.compare_at_price | minus: v.price
+  endif
+-%}
+<div class="lv-oi" style="--lv-accent: {{ accent }};" {{ block.shopify_attributes }}>
+  {%- if block.settings.badge != blank -%}
+    <span class="lv-oi__badge">{{ block.settings.badge }}</span>
+  {%- endif -%}
+  {%- if block.settings.service_line != blank -%}
+    <p class="lv-oi__serv"><span class="lv-oi__dot" aria-hidden="true"></span>{{ block.settings.service_line }}</p>
+  {%- endif -%}
+
+  <ul class="lv-oi__ben" role="list">
+    {%- for i in (1..3) -%}
+      {%- assign t_key = 'benefit_' | append: i | append: '_text' -%}
+      {%- assign i_key = 'benefit_' | append: i | append: '_icon' -%}
+      {%- assign img_key = 'benefit_' | append: i | append: '_image' -%}
+      {%- if block.settings[t_key] != blank -%}
+        <li>
+          {%- if block.settings[img_key] != blank -%}
+            {{ block.settings[img_key] | image_url: width: 96 | image_tag: alt: '', class: 'lv-oi__benimg', loading: 'lazy' }}
+          {%- else -%}
+            {% render 'lv-icon', name: block.settings[i_key] %}
+          {%- endif -%}
+          <span>{{ block.settings[t_key] }}</span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+
+  <div class="lv-oi__price">
+    <div class="lv-oi__pl">
+      {%- if block.settings.banner_brand != blank -%}<span class="lv-oi__brand">{{ block.settings.banner_brand }}</span>{%- endif -%}
+      <span class="lv-oi__ptitle">{{ block.settings.banner_title }}</span>
+      {%- if saving > 0 and block.settings.show_saving -%}
+        <span class="lv-oi__save">-{{ saving | money_without_trailing_zeros }} {{ block.settings.saving_suffix }}</span>
+      {%- endif -%}
+    </div>
+    <div class="lv-oi__pr">
+      {%- if v.compare_at_price > v.price -%}
+        <s class="lv-oi__cmp" data-lv-cmp>{{ v.compare_at_price | money }}</s>
+      {%- endif -%}
+      <span class="lv-oi__now" data-lv-now>{{ v.price | money }}</span>
+    </div>
+  </div>
+
+  {%- if block.settings.gallery_badge_1 != blank or block.settings.gallery_badge_2 != blank -%}
+    <div class="lv-galbadges" data-lv-galbadges hidden>
+      {%- if block.settings.gallery_badge_1 != blank -%}<span class="lv-galbadges__a">{{ block.settings.gallery_badge_1 }}</span>{%- endif -%}
+      {%- if block.settings.gallery_badge_2 != blank -%}<span class="lv-galbadges__b">{{ block.settings.gallery_badge_2 }}</span>{%- endif -%}
+    </div>
+    <script>
+      (function () {
+        var src = document.currentScript.previousElementSibling;
+        function place() {
+          var sec = src.closest('.shopify-section') || document;
+          var gal = sec.querySelector('media-gallery, .product-media-gallery, [class*="media-gallery"]');
+          if (!gal) return;
+          var host = gal.querySelector('slideshow-container, slideshow-component, .slideshow') || gal;
+          if (host.querySelector('.lv-galbadges')) return;
+          var c = src.cloneNode(true);
+          c.hidden = false;
+          c.style.setProperty('--lv-accent', '{{ accent }}');
+          if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+          host.appendChild(c);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+      })();
+    </script>
+  {%- endif -%}
+</div>
+
+<style>
+  .lv-oi{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%}
+  .lv-oi__badge{display:inline-flex;align-items:center;padding:5px 10px;border-radius:3px;background:var(--lv-accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+  .lv-oi__serv{display:flex;align-items:center;gap:7px;margin:0;font-size:13px;color:#2e7d4f;line-height:1.35}
+  .lv-oi__dot{width:7px;height:7px;border-radius:50%;background:#2e9d5b;flex:none}
+  .lv-oi__ben{list-style:none;margin:4px 0 2px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+  .lv-oi__ben li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:12px 6px;background:#f2f2f2;border-radius:8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.25;color:#1d1d1d}
+  .lv-oi__ben .lv-ico{width:30px;height:30px;color:#1d1d1d}
+  .lv-oi__benimg{width:34px;height:34px;object-fit:contain}
+  .lv-oi__price{display:grid;grid-template-columns:1fr 1fr;width:100%;border:3px solid #c9a24d;border-radius:4px;background:var(--lv-accent);color:#fff;overflow:hidden}
+  .lv-oi__pl{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:10px 12px;border-right:2px dashed rgba(255,255,255,.35)}
+  .lv-oi__brand{font-size:9px;letter-spacing:.25em;text-transform:uppercase;opacity:.85}
+  .lv-oi__ptitle{font-size:clamp(15px,1.6vw,19px);font-weight:900;line-height:1.05;text-transform:uppercase}
+  .lv-oi__save{align-self:flex-start;margin-top:4px;padding:3px 8px;border-radius:2px;background:#e6c27a;color:var(--lv-accent);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+  .lv-oi__pr{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:10px 14px;line-height:1}
+  .lv-oi__cmp{font-size:13px;opacity:.75}
+  .lv-oi__now{font-size:clamp(28px,3vw,36px);font-weight:900;letter-spacing:-.02em}
+  .lv-galbadges[hidden]{display:none!important}
+  .lv-galbadges{position:absolute;top:16px;left:16px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+  .lv-galbadges span{padding:6px 10px;border-radius:3px;font-size:11.5px;font-weight:700;line-height:1.2}
+  .lv-galbadges__a{background:var(--lv-accent);color:#fff;text-transform:uppercase;letter-spacing:.04em}
+  .lv-galbadges__b{background:#fff;color:#1d1d1d;border:1px solid var(--lv-accent)}
+  @media (max-width:749px){
+    .lv-oi__ben li{min-height:84px;font-size:11.5px}
+    .lv-galbadges{top:10px;left:10px}
+    .lv-galbadges span{font-size:10px;padding:5px 8px}
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Oferta y beneficios (Luveon)",
+  "tag": null,
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Color de la oferta", "default": "#6e1625" },
+    { "type": "header", "content": "Etiquetas" },
+    { "type": "text", "id": "badge", "label": "Etiqueta bajo el título", "default": "✦ Offerta di Natale" },
+    { "type": "text", "id": "service_line", "label": "Línea verde", "default": "Spedizione gratuita · 30 giorni per provare" },
+    { "type": "text", "id": "gallery_badge_1", "label": "Etiqueta 1 sobre la foto", "default": "✦ Offerta di Natale" },
+    { "type": "text", "id": "gallery_badge_2", "label": "Etiqueta 2 sobre la foto", "default": "30 giorni per provare" },
+    { "type": "header", "content": "Beneficio 1" },
+    { "type": "select", "id": "benefit_1_icon", "label": "Icono", "default": "flame", "options": [
+      { "value": "flame", "label": "Llama" }, { "value": "thermo", "label": "Termómetro" }, { "value": "cape", "label": "Mantella" }, { "value": "usb", "label": "USB / batería" }, { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "sparkle", "label": "Brillo" }, { "value": "gift", "label": "Regalo" }, { "value": "ruler", "label": "Regla" }, { "value": "leaf", "label": "Hoja" }, { "value": "check", "label": "Check" } ] },
+    { "type": "image_picker", "id": "benefit_1_image", "label": "Icono propio (opcional)" },
+    { "type": "text", "id": "benefit_1_text", "label": "Texto", "default": "Scalda in pochi secondi" },
+    { "type": "header", "content": "Beneficio 2" },
+    { "type": "select", "id": "benefit_2_icon", "label": "Icono", "default": "thermo", "options": [
+      { "value": "flame", "label": "Llama" }, { "value": "thermo", "label": "Termómetro" }, { "value": "cape", "label": "Mantella" }, { "value": "usb", "label": "USB / batería" }, { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "sparkle", "label": "Brillo" }, { "value": "gift", "label": "Regalo" }, { "value": "ruler", "label": "Regla" }, { "value": "leaf", "label": "Hoja" }, { "value": "check", "label": "Check" } ] },
+    { "type": "image_picker", "id": "benefit_2_image", "label": "Icono propio (opcional)" },
+    { "type": "text", "id": "benefit_2_text", "label": "Texto", "default": "3 livelli di calore" },
+    { "type": "header", "content": "Beneficio 3" },
+    { "type": "select", "id": "benefit_3_icon", "label": "Icono", "default": "cape", "options": [
+      { "value": "flame", "label": "Llama" }, { "value": "thermo", "label": "Termómetro" }, { "value": "cape", "label": "Mantella" }, { "value": "usb", "label": "USB / batería" }, { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "sparkle", "label": "Brillo" }, { "value": "gift", "label": "Regalo" }, { "value": "ruler", "label": "Regla" }, { "value": "leaf", "label": "Hoja" }, { "value": "check", "label": "Check" } ] },
+    { "type": "image_picker", "id": "benefit_3_image", "label": "Icono propio (opcional)" },
+    { "type": "text", "id": "benefit_3_text", "label": "Texto", "default": "Mantella e coperta" },
+    { "type": "header", "content": "Banner de precio" },
+    { "type": "text", "id": "banner_brand", "label": "Marca (pequeño)", "default": "Úrsula Privée" },
+    { "type": "text", "id": "banner_title", "label": "Título", "default": "Offerta di Natale" },
+    { "type": "checkbox", "id": "show_saving", "label": "Mostrar el ahorro", "default": true },
+    { "type": "text", "id": "saving_suffix", "label": "Texto tras el ahorro", "default": "subito" }
+  ],
+  "presets": [{ "name": "Oferta y beneficios (Luveon)" }]
+}
+{% endschema %}

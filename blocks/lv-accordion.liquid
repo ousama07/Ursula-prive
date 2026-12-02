@@ -1,0 +1,60 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Desplegables bajo la caja de compra.
+  Regla de la tienda: 1º "Descrizione" (descripción del producto),
+  justo debajo las ventajas de la tienda.
+{%- endcomment -%}
+{%- assign p = closest.product -%}
+<div class="lv-acc" {{ block.shopify_attributes }}>
+  {%- for i in (1..5) -%}
+    {%- assign t_key = 'row_' | append: i | append: '_title' -%}
+    {%- assign c_key = 'row_' | append: i | append: '_text' -%}
+    {%- assign title = block.settings[t_key] -%}
+    {%- assign body = block.settings[c_key] -%}
+    {%- if i == 1 and block.settings.row_1_use_description and p.description != blank -%}
+      {%- assign body = p.description -%}
+    {%- endif -%}
+    {%- if title != blank and body != blank -%}
+      <details class="lv-acc__i">
+        <summary><span>{{ title }}</span><i aria-hidden="true"></i></summary>
+        <div class="lv-acc__b rte">{{ body }}</div>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+<style>
+  .lv-acc{width:100%;margin-top:4px;border-top:1px solid #e4e4e4}
+  .lv-acc__i{border-bottom:1px solid #e4e4e4}
+  .lv-acc__i summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;list-style:none;cursor:pointer;font-size:14px;line-height:1.35;color:#1d1d1d}
+  .lv-acc__i summary::-webkit-details-marker{display:none}
+  .lv-acc__i summary i{position:relative;flex:none;width:11px;height:11px}
+  .lv-acc__i summary i::before,.lv-acc__i summary i::after{content:'';position:absolute;left:0;top:50%;width:11px;height:1.3px;background:#8a8a8a;transition:transform .25s}
+  .lv-acc__i summary i::after{transform:rotate(90deg)}
+  .lv-acc__i[open] summary i::after{transform:rotate(0)}
+  .lv-acc__i summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .lv-acc__b{padding:0 0 16px;font-size:13.5px;line-height:1.65;color:#444}
+  .lv-acc__b p{margin:0 0 8px}
+  .lv-acc__b ul{margin:0;padding-left:18px}
+  .lv-acc__b table{width:100%;font-size:12px}
+</style>
+
+{% schema %}
+{
+  "name": "Desplegables (Luveon)",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "row_1_title", "label": "Desplegable 1 · título", "default": "Descrizione" },
+    { "type": "checkbox", "id": "row_1_use_description", "label": "Desplegable 1 · usar la descripción del producto", "default": true },
+    { "type": "richtext", "id": "row_1_text", "label": "Desplegable 1 · texto (si no usa la descripción)" },
+    { "type": "text", "id": "row_2_title", "label": "Desplegable 2 · título", "default": "30 giorni per provare in tutta serenità" },
+    { "type": "richtext", "id": "row_2_text", "label": "Desplegable 2 · texto", "default": "<p>Hai 30 giorni da quando ricevi l'ordine per restituirla. Deve tornare come l'hai ricevuta, con la sua confezione e le sue etichette. Il rimborso arriva entro 14 giorni, sullo stesso metodo di pagamento.</p>" },
+    { "type": "text", "id": "row_3_title", "label": "Desplegable 3 · título", "default": "Quali sono i tempi di consegna? La spedizione è gratuita?" },
+    { "type": "richtext", "id": "row_3_text", "label": "Desplegable 3 · texto", "default": "<p>Sì, la spedizione è gratuita su tutti gli ordini. La consegna parte da 7 giorni dalla conferma dell'ordine e ti inviamo via email il numero di tracciamento.</p>" },
+    { "type": "text", "id": "row_4_title", "label": "Desplegable 4 · título", "default": "Materiali e cura" },
+    { "type": "richtext", "id": "row_4_text", "label": "Desplegable 4 · texto" },
+    { "type": "text", "id": "row_5_title", "label": "Desplegable 5 · título" },
+    { "type": "richtext", "id": "row_5_text", "label": "Desplegable 5 · texto" }
+  ],
+  "presets": [{ "name": "Desplegables (Luveon)" }]
+}
+{% endschema %}

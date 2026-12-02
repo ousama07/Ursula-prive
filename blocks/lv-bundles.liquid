@@ -1,0 +1,374 @@
+{%- comment -%}
+  Úrsula Privée · Ficha estilo Luveon · Caja de compra
+  - Titular de la oferta (cambia el subtítulo según el pack elegido)
+  - 2 packs con selector de color dentro de la tarjeta elegida
+    (pack 2 = 2 unidades, cada una con su color: #1 y #2)
+  - Botón de medidas / guía, botón "Aggiungi al carrello",
+    iconos de pago y fila de 3 garantías.
+  El pack 2 añade 2 unidades al carrito; el descuento "1+1 gratis"
+  lo aplica el descuento automático de Shopify "CozyHeat 1+1 GRATIS".
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign v = p.selected_or_first_available_variant
+  assign accent = block.settings.accent
+  assign uid = block.id | default: 'lvb'
+  assign color_option = nil
+  for opt in p.options_with_values
+    assign opt_down = opt.name | downcase
+    if opt_down contains 'colo'
+      assign color_option = opt
+    endif
+  endfor
+
+  assign b1_price = v.price
+  assign b1_cmp = v.compare_at_price
+  assign b2_qty = 2
+  if block.settings.bundle_2_free
+    assign b2_price = v.price
+  else
+    assign b2_price = v.price | times: 2
+  endif
+  assign b2_cmp = v.price | times: 2
+  if b2_cmp <= b2_price
+    assign b2_cmp = v.compare_at_price | times: 2
+  endif
+-%}
+
+<div class="lv-bx" id="lvbx-{{ uid }}" style="--lv-accent: {{ accent }};" data-product-id="{{ p.id }}" {{ block.shopify_attributes }}>
+
+  {%- if block.settings.offer_title != blank -%}
+    <div class="lv-bx__offer">
+      <p class="lv-bx__otitle">
+        <span class="lv-bx__spark" aria-hidden="true">✦</span>
+        <span>{{ block.settings.offer_title }} <em>{{ block.settings.offer_title_highlight }}</em></span>
+        <span class="lv-bx__spark" aria-hidden="true">✦</span>
+      </p>
+      <p class="lv-bx__osub" data-lv-sub data-sub-1="{{ block.settings.offer_sub_1 | escape }}" data-sub-2="{{ block.settings.offer_sub_2 | escape }}">{{ block.settings.offer_sub_1 }}</p>
+    </div>
+  {%- endif -%}
+
+  <div class="lv-bx__packs" role="radiogroup" aria-label="{{ block.settings.offer_title | default: 'Offerta' | escape }}">
+    {%- for n in (1..2) -%}
+      {%- liquid
+        if n == 1
+          assign qty = 1
+          assign title = block.settings.bundle_1_title
+          assign badge = block.settings.bundle_1_badge
+          assign price = b1_price
+          assign cmp = b1_cmp
+        else
+          assign qty = b2_qty
+          assign title = block.settings.bundle_2_title
+          assign badge = block.settings.bundle_2_badge
+          assign price = b2_price
+          assign cmp = b2_cmp
+        endif
+        assign is_sel = false
+        assign n_str = n | append: ''
+        if block.settings.default_bundle == n_str
+          assign is_sel = true
+        endif
+      -%}
+      <div class="lv-bx__pack{% if is_sel %} is-sel{% endif %}" data-pack="{{ n }}" data-qty="{{ qty }}">
+        {%- if badge != blank -%}<span class="lv-bx__pbadge">{{ badge }}</span>{%- endif -%}
+        <label class="lv-bx__phead">
+          <input type="radio" name="lvpack-{{ uid }}" value="{{ n }}" {% if is_sel %}checked{% endif %} class="lv-bx__radio">
+          <span class="lv-bx__rdot" aria-hidden="true"></span>
+          <span class="lv-bx__ptitle">{{ title }}</span>
+          <span class="lv-bx__pprice">
+            <strong>{{ price | money }}</strong>
+            {%- if cmp > price -%}<s>{{ cmp | money }}</s>{%- endif -%}
+          </span>
+        </label>
+        {%- if p.has_only_default_variant == false -%}
+          <div class="lv-bx__sel"{% unless is_sel %} hidden{% endunless %}>
+            <p class="lv-bx__sellbl">{{ p.options | join: ', ' }}</p>
+            {%- for u in (1..qty) -%}
+              <div class="lv-bx__row">
+                {%- if qty > 1 -%}<span class="lv-bx__num">#{{ u }}</span>{%- endif -%}
+                {%- for opt in p.options_with_values -%}
+                  {%- assign is_color = false -%}
+                  {%- if color_option and opt.name == color_option.name -%}{%- assign is_color = true -%}{%- endif -%}
+                  <span class="lv-bx__dd{% if is_color %} lv-bx__dd--color{% endif %}">
+                    {%- if is_color -%}<span class="lv-bx__swatch" data-lv-swatch aria-hidden="true"></span>{%- endif -%}
+                    <select data-opt="{{ forloop.index0 }}" aria-label="{{ opt.name | escape }}{% if qty > 1 %} #{{ u }}{% endif %}">
+                      {%- for val in opt.values -%}
+                        {%- liquid
+                          assign sw = ''
+                          if val.swatch.color
+                            assign sw = val.swatch.color | color_to_hex
+                          endif
+                        -%}
+                        <option value="{{ val | escape }}" data-sw="{{ sw }}" {% if v.options[forloop.parentloop.index0] == val %}selected{% endif %}>{{ val }}</option>
+                      {%- endfor -%}
+                    </select>
+                  </span>
+                {%- endfor -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if block.settings.pack_bar != blank -%}
+          <p class="lv-bx__bar">{{ block.settings.pack_bar }}</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if block.settings.guide_label != blank -%}
+    <button type="button" class="lv-bx__guide" data-lv-guide>
+      {% render 'lv-icon', name: 'ruler' %}
+      <span>{{ block.settings.guide_label }}</span>
+    </button>
+    <dialog class="lv-bx__dlg" data-lv-dlg aria-label="{{ block.settings.guide_label | escape }}">
+      <button type="button" class="lv-bx__dlgx" data-lv-close aria-label="Chiudi">×</button>
+      {%- if block.settings.guide_title != blank -%}<h3>{{ block.settings.guide_title }}</h3>{%- endif -%}
+      <div class="rte">{{ block.settings.guide_text }}</div>
+    </dialog>
+  {%- endif -%}
+
+  <button type="button" class="lv-bx__atc" data-lv-atc {% unless p.available %}disabled{% endunless %}>
+    <span data-lv-atc-txt>{% if p.available %}{{ block.settings.atc_label }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+  </button>
+  <p class="lv-bx__err" data-lv-err role="alert" hidden></p>
+
+  {%- if block.settings.show_payment_icons -%}
+    <ul class="lv-bx__pay" role="list" aria-label="Metodi di pagamento">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <ul class="lv-bx__trust" role="list">
+    {%- for i in (1..3) -%}
+      {%- assign t_key = 'trust_' | append: i | append: '_text' -%}
+      {%- assign i_key = 'trust_' | append: i | append: '_icon' -%}
+      {%- if block.settings[t_key] != blank -%}
+        <li>{% render 'lv-icon', name: block.settings[i_key] %}<span>{{ block.settings[t_key] }}</span></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+
+  <script type="application/json" data-lv-variants>
+    [
+      {%- for vr in p.variants -%}
+        {"id":{{ vr.id }},"available":{{ vr.available | json }},"options":{{ vr.options | json }},"media":{{ vr.featured_media.id | default: 0 }},"price":{{ vr.price }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('lvbx-{{ uid }}');
+    if (!root || root.dataset.lvInit) return;
+    root.dataset.lvInit = '1';
+    var variants = JSON.parse(root.querySelector('[data-lv-variants]').textContent);
+    var colorMap = { cipria:'#e9c3b5', beige:'#d8c6a5', grigio:'#9b9b9b', 'verde oliva':'#76733f', lilla:'#b7a2c8', 'rosso bordeaux':'#6b1a29', nero:'#1d1d1d', bianco:'#f4f4f4', blu:'#26375f', rosso:'#b3172b', rosa:'#e8a7b7', marrone:'#6b4a33', verde:'#3e6b46', crema:'#efe6d2', cammello:'#b88a5a', panna:'#f2ead9' };
+    var packs = root.querySelectorAll('.lv-bx__pack');
+    var sub = root.querySelector('[data-lv-sub]');
+
+    function swatchFor(sel) {
+      var o = sel.options[sel.selectedIndex];
+      return (o && o.dataset.sw) || colorMap[(sel.value || '').toLowerCase()] || '#ccc';
+    }
+    function paintSwatches(scope) {
+      scope.querySelectorAll('.lv-bx__dd--color').forEach(function (dd) {
+        var s = dd.querySelector('select'), d = dd.querySelector('[data-lv-swatch]');
+        if (s && d) d.style.background = swatchFor(s);
+      });
+    }
+    function findVariant(row) {
+      var vals = Array.prototype.map.call(row.querySelectorAll('select'), function (s) { return s.value; });
+      return variants.find(function (vr) { return vr.options.every(function (o, i) { return vals[i] === undefined || vals[i] === o; }); });
+    }
+    function showMedia(mediaId) {
+      if (!mediaId) return;
+      var sec = root.closest('.shopify-section') || document;
+      var show = sec.querySelector('slideshow-component');
+      var slides = show ? show.querySelectorAll('slideshow-slide') : [];
+      for (var i = 0; i < slides.length; i++) {
+        if (slides[i].querySelector('[id^="product-' + mediaId + '-"], [data-media-id="' + mediaId + '"]') || slides[i].innerHTML.indexOf(String(mediaId)) > -1) {
+          try { show.select(i); } catch (e) {}
+          break;
+        }
+      }
+    }
+    function selectPack(n) {
+      packs.forEach(function (pk) {
+        var on = pk.dataset.pack === String(n);
+        pk.classList.toggle('is-sel', on);
+        pk.querySelector('.lv-bx__radio').checked = on;
+        var sel = pk.querySelector('.lv-bx__sel');
+        if (sel) sel.hidden = !on;
+      });
+      if (sub) sub.textContent = sub.dataset['sub-' + n] || sub.getAttribute('data-sub-' + n) || sub.textContent;
+    }
+
+    packs.forEach(function (pk) {
+      pk.addEventListener('click', function (e) {
+        if (e.target.closest('select')) return;
+        selectPack(pk.dataset.pack);
+      });
+      pk.querySelectorAll('select').forEach(function (s) {
+        s.addEventListener('change', function () {
+          paintSwatches(pk);
+          var vr = findVariant(s.closest('.lv-bx__row'));
+          if (vr) showMedia(vr.media);
+        });
+      });
+    });
+    paintSwatches(root);
+
+    // Guía de medidas
+    var g = root.querySelector('[data-lv-guide]'), dlg = root.querySelector('[data-lv-dlg]');
+    if (g && dlg) {
+      g.addEventListener('click', function () { dlg.showModal(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-lv-close]')) dlg.close(); });
+    }
+
+    // Añadir al carrito
+    var atc = root.querySelector('[data-lv-atc]'), err = root.querySelector('[data-lv-err]');
+    atc && atc.addEventListener('click', async function () {
+      var pk = root.querySelector('.lv-bx__pack.is-sel') || packs[0];
+      var qty = parseInt(pk.dataset.qty, 10) || 1;
+      var rows = pk.querySelectorAll('.lv-bx__row');
+      var counts = {};
+      if (rows.length) {
+        rows.forEach(function (r) { var vr = findVariant(r); if (vr) counts[vr.id] = (counts[vr.id] || 0) + 1; });
+      } else {
+        counts[variants[0].id] = qty;
+      }
+      var items = Object.keys(counts).map(function (id) { return { id: Number(id), quantity: counts[id] }; });
+      var bad = items.find(function (it) { var vr = variants.find(function (x) { return x.id === it.id; }); return !vr || !vr.available; });
+      err.hidden = true;
+      if (bad) { err.textContent = 'Questo colore è esaurito, scegline un altro.'; err.hidden = false; return; }
+
+      atc.disabled = true; atc.classList.add('is-loading');
+      var sectionIds = Array.prototype.map.call(document.querySelectorAll('cart-items-component'), function (c) { return c.dataset.sectionId; }).filter(Boolean);
+      var ev = null, deferred = null;
+      try {
+        var mod = await import('@shopify/events');
+        deferred = mod.CartLinesUpdateEvent.createPromise();
+        ev = new mod.CartLinesUpdateEvent({ action: 'add', context: 'product', lines: items.map(function (it) { return { merchandiseId: String(it.id), quantity: it.quantity }; }), promise: deferred.promise });
+        root.dispatchEvent(ev);
+      } catch (e) { ev = null; }
+
+      try {
+        var res = await fetch((window.Theme && Theme.routes && Theme.routes.cart_add_url) || '/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: items, sections: sectionIds.join(',') })
+        });
+        var data = await res.json();
+        if (data.status) throw new Error(data.description || data.message || 'Errore');
+        if (deferred) {
+          var cart = await fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json(); });
+          var mod2 = await import('@shopify/events');
+          deferred.resolve({ cart: mod2.CartLinesUpdateEvent.createCartFromAjaxResponse(cart), detail: { items: cart.items, source: 'product-form-component', sourceId: root.id, itemCount: qty, productId: root.dataset.productId, sections: data.sections, didError: false } });
+        }
+        var drawer = document.getElementById('cart-drawer');
+        if (drawer && typeof drawer.open === 'function') {
+          setTimeout(function () { try { drawer.open(); } catch (e) { location.href = '/cart'; } }, 250);
+        } else if (!deferred) {
+          location.href = '/cart';
+        }
+      } catch (e) {
+        if (deferred) deferred.reject(e);
+        err.textContent = e.message || 'Si è verificato un errore. Riprova.';
+        err.hidden = false;
+      } finally {
+        atc.disabled = false; atc.classList.remove('is-loading');
+      }
+    });
+  })();
+</script>
+
+<style>
+  .lv-bx{display:flex;flex-direction:column;gap:12px;width:100%}
+  .lv-bx__offer{text-align:center;margin:4px 0 0}
+  .lv-bx__otitle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;font-size:clamp(20px,2.3vw,26px);font-weight:900;line-height:1.05;text-transform:uppercase;color:var(--lv-accent)}
+  .lv-bx__otitle em{font-style:normal;color:#c9a24d}
+  .lv-bx__spark{color:#c9a24d;font-size:.7em}
+  .lv-bx__osub{margin:4px 0 0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d1d1d}
+  .lv-bx__packs{display:flex;flex-direction:column;gap:16px;margin-top:4px}
+  .lv-bx__pack{position:relative;border:1.5px solid #dcdcdc;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+  .lv-bx__pack.is-sel{border-color:var(--lv-accent);background:#fdf3f4;box-shadow:0 0 0 1px var(--lv-accent)}
+  .lv-bx__pbadge{position:absolute;top:-11px;right:12px;padding:3px 10px;border-radius:3px;background:var(--lv-accent);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+  .lv-bx__phead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 14px 10px;cursor:pointer}
+  .lv-bx__radio{position:absolute;opacity:0;pointer-events:none}
+  .lv-bx__rdot{width:20px;height:20px;border-radius:50%;border:1.5px solid #bdbdbd;background:#fff;display:grid;place-items:center}
+  .lv-bx__pack.is-sel .lv-bx__rdot{border-color:var(--lv-accent)}
+  .lv-bx__pack.is-sel .lv-bx__rdot::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--lv-accent)}
+  .lv-bx__radio:focus-visible + .lv-bx__rdot{outline:2px solid var(--lv-accent);outline-offset:2px}
+  .lv-bx__ptitle{font-size:16px;font-weight:800;line-height:1.2;color:#111}
+  .lv-bx__pprice{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15}
+  .lv-bx__pprice strong{font-size:16px;font-weight:800;color:#111}
+  .lv-bx__pprice s{font-size:12px;color:#8a8a8a}
+  .lv-bx__sel{padding:0 14px 12px 14px;cursor:default}
+  .lv-bx__sellbl{margin:0 0 6px;font-size:11.5px;color:#6a6a6a}
+  .lv-bx__row{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .lv-bx__num{min-width:20px;font-size:11.5px;font-weight:700;color:#555}
+  .lv-bx__dd{position:relative;display:inline-flex;align-items:center;border:1px solid #cfcfcf;border-radius:4px;background:#fff}
+  .lv-bx__dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:7px 26px 7px 10px;font:inherit;font-size:13px;color:#111;cursor:pointer;min-height:34px}
+  .lv-bx__dd--color select{padding-left:28px}
+  .lv-bx__dd::after{content:'';position:absolute;right:9px;top:50%;border:4px solid transparent;border-top:5px solid #222;transform:translateY(-25%);pointer-events:none}
+  .lv-bx__swatch{position:absolute;left:9px;top:50%;width:13px;height:13px;border-radius:50%;transform:translateY(-50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+  .lv-bx__bar{margin:0;padding:7px 14px;border-radius:0 0 6px 6px;background:var(--lv-accent);color:#fff;font-size:11.5px;font-weight:700;line-height:1.35}
+  .lv-bx__guide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 14px;border:1.5px solid var(--lv-accent);border-radius:999px;background:#fff;color:#1d1d1d;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  .lv-bx__guide .lv-ico{width:20px;height:20px;color:#777}
+  .lv-bx__dlg{max-width:min(520px,92vw);border:0;border-radius:10px;padding:28px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .lv-bx__dlg::backdrop{background:rgba(0,0,0,.45)}
+  .lv-bx__dlg h3{margin:0 0 10px;font-size:18px}
+  .lv-bx__dlgx{position:absolute;top:8px;right:12px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer}
+  .lv-bx__atc{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--lv-accent);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:filter .2s}
+  .lv-bx__atc:hover{filter:brightness(1.12)}
+  .lv-bx__atc:disabled{opacity:.6;cursor:not-allowed}
+  .lv-bx__atc.is-loading span{opacity:.5}
+  .lv-bx__err{margin:0;font-size:13px;color:#b3172b}
+  .lv-bx__pay{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+  .lv-bx__pay svg{width:38px;height:24px;display:block}
+  .lv-bx__trust{list-style:none;margin:2px 0 0;padding:14px 8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:8px;background:#f2f2f2}
+  .lv-bx__trust li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12px;line-height:1.3;color:#333}
+  .lv-bx__trust .lv-ico{width:22px;height:22px;color:#333}
+</style>
+
+{% schema %}
+{
+  "name": "Packs y compra (Luveon)",
+  "tag": null,
+  "settings": [
+    { "type": "color", "id": "accent", "label": "Color principal", "default": "#6e1625" },
+    { "type": "header", "content": "Titular de la oferta" },
+    { "type": "text", "id": "offer_title", "label": "Título", "default": "Offerta" },
+    { "type": "text", "id": "offer_title_highlight", "label": "Parte en dorado", "default": "di Natale" },
+    { "type": "text", "id": "offer_sub_1", "label": "Subtítulo con el pack 1", "default": "Spedizione gratuita, 30 giorni di prova" },
+    { "type": "text", "id": "offer_sub_2", "label": "Subtítulo con el pack 2", "default": "Offerta eccezionale" },
+    { "type": "header", "content": "Packs" },
+    { "type": "select", "id": "default_bundle", "label": "Pack marcado al entrar", "default": "1", "options": [ { "value": "1", "label": "Pack 1" }, { "value": "2", "label": "Pack 2" } ] },
+    { "type": "text", "id": "bundle_1_title", "label": "Pack 1 · título", "default": "1 CozyHeat" },
+    { "type": "text", "id": "bundle_1_badge", "label": "Pack 1 · etiqueta" },
+    { "type": "text", "id": "bundle_2_title", "label": "Pack 2 · título", "default": "1 CozyHeat = 1 in Regalo" },
+    { "type": "text", "id": "bundle_2_badge", "label": "Pack 2 · etiqueta", "default": "Offerta speciale 24h" },
+    { "type": "checkbox", "id": "bundle_2_free", "label": "Pack 2: la segunda unidad es gratis", "info": "Solo cambia el precio que se ve. El descuento real lo hace el descuento automático 'CozyHeat 1+1 GRATIS'.", "default": true },
+    { "type": "text", "id": "pack_bar", "label": "Franja inferior de cada pack", "default": "SPEDIZIONE TRACCIATA GRATUITA · 30 giorni per provare" },
+    { "type": "header", "content": "Medidas" },
+    { "type": "text", "id": "guide_label", "label": "Texto del botón", "default": "Misure · Taglia unica 150 × 80 cm" },
+    { "type": "text", "id": "guide_title", "label": "Título de la ventana", "default": "Misure e vestibilità" },
+    { "type": "richtext", "id": "guide_text", "label": "Contenido de la ventana", "default": "<p><strong>Taglia unica.</strong> Aperta misura 150 × 80 cm e copre dalle spalle alle ginocchia. Chiusa con la zip si indossa come una mantella.</p>" },
+    { "type": "header", "content": "Compra" },
+    { "type": "text", "id": "atc_label", "label": "Texto del botón", "default": "Aggiungi al carrello" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Mostrar métodos de pago", "default": true },
+    { "type": "header", "content": "Garantías" },
+    { "type": "select", "id": "trust_1_icon", "label": "Garantía 1 · icono", "default": "shield", "options": [ { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "gift", "label": "Regalo" }, { "value": "check", "label": "Check" } ] },
+    { "type": "text", "id": "trust_1_text", "label": "Garantía 1 · texto", "default": "30 giorni per provare" },
+    { "type": "select", "id": "trust_2_icon", "label": "Garantía 2 · icono", "default": "truck", "options": [ { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "gift", "label": "Regalo" }, { "value": "check", "label": "Check" } ] },
+    { "type": "text", "id": "trust_2_text", "label": "Garantía 2 · texto", "default": "Spedizione gratuita" },
+    { "type": "select", "id": "trust_3_icon", "label": "Garantía 3 · icono", "default": "chat", "options": [ { "value": "shield", "label": "Escudo" }, { "value": "truck", "label": "Camión" }, { "value": "return", "label": "Devolución" }, { "value": "chat", "label": "Atención" }, { "value": "heart", "label": "Corazón" }, { "value": "gift", "label": "Regalo" }, { "value": "check", "label": "Check" } ] },
+    { "type": "text", "id": "trust_3_text", "label": "Garantía 3 · texto", "default": "Un team al tuo ascolto" }
+  ],
+  "presets": [{ "name": "Packs y compra (Luveon)" }]
+}
+{% endschema %}
