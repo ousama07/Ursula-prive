@@ -94,10 +94,15 @@
   assign ups_fb = section.settings.fallback_collection
 
   # Rondas de relleno: 1 = la coleccion elegida, 2 = la categoria
-  # hermana, 3 = la de reserva, 4 = el catalogo entero. En modo estricto
-  # solo se hace la primera.
+  # hermana, 3 = la de reserva, 4 = el catalogo entero.
+  #
+  # El modo estricto (la plantilla fija la coleccion) se salta el relleno
+  # SOLO si esa coleccion tiene de sobra para llenar el carrusel. Si se
+  # queda corta se rellena igual, porque un carrusel con un producto
+  # suelto da peor impresion que ninguno. El filtro de seccion de mas
+  # abajo sigue impidiendo que se cuele nada de la otra seccion.
   assign ups_rounds = 4
-  if ups_strict
+  if ups_strict and ups_col.products_count > ups_max
     assign ups_rounds = 1
   endif
 
