@@ -1,12 +1,15 @@
 {%- comment -%}
   ÚRSULA PRIVÉE · DESCRIPCION Y VENTAJAS EN DESPLEGABLES
 
-  Dos desplegables, uno debajo del otro, al final de la ficha:
-    1. "Descrizione"  -> la descripcion del producto.
-    2. "I vantaggi di Úrsula Privée" -> las ventajas de la tienda.
+  Un desplegable, "Descrizione", con la descripcion del producto.
+  EMPIEZA ABIERTO: la descripcion se lee sin tener que pulsar nada, y el
+  - la pliega si la clienta quiere quitarla de en medio.
 
-  Los dos empiezan cerrados y se abren con el +. Se pueden tener los dos
-  abiertos a la vez. Van con <details>, asi que funcionan sin JavaScript.
+  Las ventajas de la tienda ya NO estan aqui: se han movido arriba de
+  las preguntas frecuentes (snippet up-vantaggi), donde se ven de un
+  vistazo sin abrir nada.
+
+  Va con <details>, asi que funciona sin JavaScript.
 
   LA DESCRIPCION: se quita la tabla "Guida alle taglie" si viene dentro
   del texto, porque esa tabla ya sale en su propia ventana desde el
@@ -35,7 +38,7 @@
 <div class="up-acc">
 
   {%- if up_out != blank -%}
-    <details class="up-acc__i">
+    <details class="up-acc__i" open>
       <summary class="up-acc__s">
         <span>Descrizione</span>
         <i class="up-acc__x" aria-hidden="true"></i>
@@ -44,22 +47,6 @@
     </details>
   {%- endif -%}
 
-  <details class="up-acc__i">
-    <summary class="up-acc__s">
-      <span>I vantaggi di Úrsula Privée</span>
-      <i class="up-acc__x" aria-hidden="true"></i>
-    </summary>
-    <div class="up-acc__b">
-      <ul class="up-acc__v">
-        <li><strong>Spedizione gratuita</strong> in tutta Italia, senza minimo d'ordine.</li>
-        <li><strong>Consegna a partire da 7 giorni.</strong> Appena il pacco parte ti arriva via email il numero di tracciamento, per seguirlo passo passo.</li>
-        <li><strong>30 giorni per cambiare idea.</strong> Hai un mese da quando ricevi l'ordine per restituire il capo, non indossato e con le sue etichette. Le spese del reso sono a carico della cliente; se il capo arriva difettoso o sbagliato, le sosteniamo noi.</li>
-        <li><strong>Rimborso entro 14 giorni</strong> sullo stesso metodo di pagamento che hai usato.</li>
-        <li><strong>Pagamento sicuro</strong> con Visa, Mastercard, American Express, Apple Pay e Google Pay.</li>
-        <li><strong>Assistenza in italiano.</strong> Scrivici e ti rispondiamo noi, senza robot di mezzo.</li>
-      </ul>
-    </div>
-  </details>
 
 </div>
 

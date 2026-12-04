@@ -1,0 +1,98 @@
+{%- comment -%}
+  ÚRSULA PRIVÉE · LOS VENTAJAS DE LA TIENDA
+
+  Va justo encima de las preguntas frecuentes, en la misma seccion.
+  Antes estaba en un desplegable dentro de la caja de compra; ahora se
+  ve de un vistazo, sin tener que abrir nada.
+
+  FORMATO: todos los puntos tienen la misma estructura, titulo corto y
+  una linea de explicacion debajo. Dos columnas en escritorio, una en
+  movil.
+
+  CUIDADO CON LO QUE PROMETE: esto es ahora el unico sitio de la ficha
+  donde la clienta lee el plazo de entrega, quien paga el reso y cuando
+  llega el rimborso. Si se quita de aqui, hay que ponerlo en otro sitio
+  antes de que compre.
+{%- endcomment -%}
+
+<section class="upv">
+  <div class="upv-w">
+
+    <header class="upv-h">
+      <p class="upv-e">Perché comprare qui</p>
+      <h2>I vantaggi di Úrsula Privée</h2>
+    </header>
+
+    <ul class="upv-l">
+      <li>
+        <p class="upv-t">Spedizione gratuita</p>
+        <p class="upv-d">In tutta Italia, senza minimo d'ordine.</p>
+      </li>
+      <li>
+        <p class="upv-t">Consegna a partire da 7 giorni</p>
+        <p class="upv-d">Appena il pacco lascia il magazzino ti arriva via email il
+        numero di tracciamento, per seguirlo passo passo.</p>
+      </li>
+      <li>
+        <p class="upv-t">30 giorni per cambiare idea</p>
+        <p class="upv-d">Hai un mese da quando ricevi l'ordine per restituire il capo,
+        non indossato e con le sue etichette.</p>
+      </li>
+      <li>
+        <p class="upv-t">Spese di reso</p>
+        <p class="upv-d">Sono a carico della cliente. Se il capo arriva difettoso o
+        sbagliato, le sosteniamo noi.</p>
+      </li>
+      <li>
+        <p class="upv-t">Rimborso entro 14 giorni</p>
+        <p class="upv-d">Sullo stesso metodo di pagamento che hai usato.</p>
+      </li>
+      <li>
+        <p class="upv-t">Pagamento sicuro</p>
+        <p class="upv-d">Visa, Mastercard, American Express, Apple Pay e Google Pay.</p>
+      </li>
+      <li>
+        <p class="upv-t">Assistenza in italiano</p>
+        <p class="upv-d">Scrivici e ti rispondiamo noi, senza robot di mezzo.</p>
+      </li>
+      <li>
+        <p class="upv-t">Guida alle taglie su ogni capo</p>
+        <p class="upv-d">Con le misure in centimetri e la taglia italiana
+        corrispondente, per non sbagliare.</p>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<style>
+.upv{padding:4px 0 8px}
+.upv-w{max-width:1000px;margin:0 auto;padding:0 20px}
+
+.upv-h{text-align:center;margin:0 0 28px}
+.upv-e{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:#a0968a}
+.upv-h h2{margin:0;font-size:clamp(21px,2.6vw,30px);line-height:1.2;
+  font-weight:500;letter-spacing:-.005em;color:#1c1a17}
+
+.upv-l{list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 48px}
+.upv-l li{padding:16px 0;border-top:1px solid #ece5dc}
+.upv-l li:nth-child(1),
+.upv-l li:nth-child(2){border-top:0;padding-top:0}
+
+.upv-t{margin:0 0 5px;font-size:14.5px;font-weight:600;line-height:1.35;color:#1c1a17;
+  display:flex;align-items:baseline;gap:9px}
+.upv-t::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
+  background:#c0b6a8;transform:translateY(-3px)}
+.upv-d{margin:0 0 0 14px;font-size:13.5px;line-height:1.6;color:#6f655c}
+
+@media(max-width:749px){
+  .upv-w{padding:0 16px}
+  .upv-h{margin-bottom:20px}
+  .upv-l{grid-template-columns:1fr;gap:0}
+  .upv-l li{padding:14px 0}
+  .upv-l li:nth-child(2){border-top:1px solid #ece5dc;padding-top:14px}
+}
+</style>
