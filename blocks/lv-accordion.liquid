@@ -2,6 +2,9 @@
   Úrsula Privée · Ficha estilo Luveon · Desplegables bajo la caja de compra.
   Regla de la tienda: 1º "Descrizione" (descripción del producto),
   justo debajo las ventajas de la tienda.
+
+  El primero sale ABIERTO: la descripción se lee sin pulsar nada, igual
+  que en el resto de fichas de la tienda (snippet up-descrizione).
 {%- endcomment -%}
 {%- assign p = closest.product -%}
 <div class="lv-acc" {{ block.shopify_attributes }}>
@@ -14,7 +17,7 @@
       {%- assign body = p.description -%}
     {%- endif -%}
     {%- if title != blank and body != blank -%}
-      <details class="lv-acc__i">
+      <details class="lv-acc__i"{% if i == 1 %} open{% endif %}>
         <summary><span>{{ title }}</span><i aria-hidden="true"></i></summary>
         <div class="lv-acc__b rte">{{ body }}</div>
       </details>

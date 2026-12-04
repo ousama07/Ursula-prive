@@ -197,6 +197,15 @@
     clip-path: circle(100% at 50% 50%);
   }
 
+  /* Úrsula Privée: el boton de anadir al carrito, en mayusculas.
+     Se le da un poco de espaciado entre letras porque en mayusculas,
+     sin el, las palabras quedan apelmazadas. Solo afecta a este boton:
+     ni al de pago rapido ni al resto de botones de la tienda. */
+  add-to-cart-component button[name='add'] {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
   @keyframes atc-slide {
     to {
       opacity: var(--atc-opacity, 1);
