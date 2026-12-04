@@ -130,7 +130,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -239,9 +238,6 @@
     },
     "lv_features": {
       "type": "lv-feature-cards",
-      "settings": {
-        "heading": "Indossala. Accendila. Dimentica il freddo."
-      },
       "blocks": {
         "card_1": {
           "type": "card",
@@ -275,19 +271,13 @@
         "card_1",
         "card_2",
         "card_3"
-      ]
+      ],
+      "settings": {
+        "heading": "Indossala. Accendila. Dimentica il freddo."
+      }
     },
     "lv_comparison": {
       "type": "lv-comparison",
-      "settings": {
-        "heading": "CozyHeat vs. coperta normale",
-        "image_us": "shopify://shop_images/IMG-0063.webp",
-        "caption_us": "Mantella riscaldata CozyHeat",
-        "caption_them": "Coperta normale",
-        "col_label": "Benefici",
-        "col_us": "CozyHeat",
-        "col_them": "Normale"
-      },
       "blocks": {
         "row_1": {
           "type": "row",
@@ -336,14 +326,19 @@
         "row_3",
         "row_4",
         "row_5"
-      ]
+      ],
+      "settings": {
+        "heading": "CozyHeat vs. coperta normale",
+        "image_us": "shopify://shop_images/IMG-0063.webp",
+        "caption_us": "Mantella riscaldata CozyHeat",
+        "caption_them": "Coperta normale",
+        "col_label": "Benefici",
+        "col_us": "CozyHeat",
+        "col_them": "Normale"
+      }
     },
     "lv_faq": {
       "type": "lv-faq",
-      "settings": {
-        "heading": "Tutto quello che devi sapere prima di scegliere",
-        "open_first": true
-      },
       "blocks": {
         "q_1": {
           "type": "question",
@@ -395,7 +390,11 @@
         "q_4",
         "q_5",
         "q_6"
-      ]
+      ],
+      "settings": {
+        "heading": "Tutto quello che devi sapere prima di scegliere",
+        "open_first": true
+      }
     },
     "lv_newsletter": {
       "type": "lv-newsletter",
