@@ -1,23 +1,20 @@
 {%- comment -%}
-  ÚRSULA PRIVÉE · DESCRIPCION Y VENTAJAS EN DESPLEGABLES
+  ÚRSULA PRIVÉE · DESCRIPCION DEL PRODUCTO + AJUSTES DE LA FICHA
 
-  Un desplegable, "Descrizione", con la descripcion del producto.
-  EMPIEZA ABIERTO: la descripcion se lee sin tener que pulsar nada, y el
-  - la pliega si la clienta quiere quitarla de en medio.
+  1. LA DESCRIPCION: ya no es un desplegable. Sale siempre abierta, con
+     su titulo encima. Se quita la tabla "Guida alle taglie" si viene
+     dentro del texto, porque esa tabla ya sale en su propia ventana
+     desde el enlace que hay al lado de TAGLIA (snippet up-size-guide).
 
-  Las ventajas de la tienda ya NO estan aqui: se han movido arriba de
-  las preguntas frecuentes (snippet up-vantaggi), donde se ven de un
-  vistazo sin abrir nada.
+  2. LOS ESTILOS DE LA FICHA van tambien aqui, en un <style> normal,
+     porque este snippet se renderiza en todas las fichas de producto:
+       - menos aire entre titulo, precio y bloque de confianza
+       - el boton de anadir al carrito en mayusculas
+       - la barra inferior pegajosa: solo foto y boton rojo, sin titulo
+         ni precio repetidos
 
-  Va con <details>, asi que funciona sin JavaScript.
-
-  LA DESCRIPCION: se quita la tabla "Guida alle taglie" si viene dentro
-  del texto, porque esa tabla ya sale en su propia ventana desde el
-  enlace que hay al lado de TAGLIA (snippet up-size-guide).
-
-  PARA CAMBIAR LAS VENTAJAS: edita la lista de abajo. Cuidado con lo que
-  se promete: lo que hay escrito coincide con las FAQ de la ficha y con
-  la pagina de envios y devoluciones.
+  OJO: la ficha del CozyHeat usa otra plantilla (bloques lv-*) y no
+  renderiza este snippet, asi que no recibe nada de esto.
 {%- endcomment -%}
 {%- liquid
   assign up_d = closest.product.description
@@ -35,51 +32,65 @@
   endif
 -%}
 
-<div class="up-acc">
-
-  {%- if up_out != blank -%}
-    <details class="up-acc__i" open>
-      <summary class="up-acc__s">
-        <span>Descrizione</span>
-        <i class="up-acc__x" aria-hidden="true"></i>
-      </summary>
-      <div class="up-acc__b rte up-desc">{{ up_out }}</div>
-    </details>
-  {%- endif -%}
-
-
-</div>
+{%- if up_out != blank -%}
+  <section class="up-desc">
+    <h2 class="up-desc__t">Descrizione</h2>
+    <div class="up-desc__b rte">{{ up_out }}</div>
+  </section>
+{%- endif -%}
 
 <style>
-.up-acc{margin:22px 0 4px;border-top:1px solid #e3dbd0}
-.up-acc__i{border-bottom:1px solid #e3dbd0}
+/* ---------- Descripcion ---------- */
+.up-desc{margin:16px 0 4px;padding-top:16px;border-top:1px solid #e3dbd0}
+.up-desc__t{margin:0 0 10px;font-size:15px;font-weight:600;letter-spacing:.01em;color:#1c1a17}
+.up-desc__b{font-size:14px;line-height:1.65;color:#4a433c}
+.up-desc__b > :first-child{margin-top:0}
+.up-desc__b > :last-child{margin-bottom:0}
+.up-desc__b p{margin:0 0 11px}
+.up-desc__b strong{color:#1c1a17;font-weight:600}
+.up-desc__b ul{margin:0;padding-left:18px;display:grid;gap:7px}
 
-.up-acc__s{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:16px 2px;cursor:pointer;list-style:none;
-  font-size:15px;font-weight:600;letter-spacing:.01em;color:#1c1a17}
-.up-acc__s::-webkit-details-marker{display:none}
-.up-acc__s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
-.up-acc__s:hover{color:#6f655c}
+/* ---------- Caja de compra: menos aire ---------- */
+.product-details{gap:10px}
+.product-details h1,
+.product-details .product-title{margin-block:0}
+.product-details .italian-benefits{margin:14px 0 0;gap:10px}
 
-/* El signo + que se convierte en - al abrir */
-.up-acc__x{position:relative;flex:none;width:14px;height:14px;color:currentColor}
-.up-acc__x::before,.up-acc__x::after{content:'';position:absolute;background:currentColor;
-  border-radius:2px;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
-.up-acc__x::before{top:6.25px;left:0;width:14px;height:1.5px}
-.up-acc__x::after{left:6.25px;top:0;width:1.5px;height:14px}
-.up-acc__i[open] .up-acc__x::after{transform:scaleY(0)}
+/* ---------- Anadir al carrito, en mayusculas ---------- */
+add-to-cart-component button[name='add'],
+.add-to-cart-button,
+.sticky-add-to-cart__button{
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  font-weight:600;
+}
 
-.up-acc__b{padding:0 2px 20px;font-size:14px;line-height:1.65;color:#4a433c}
-.up-acc__b > :first-child{margin-top:0}
-.up-acc__b > :last-child{margin-bottom:0}
+/* ---------- Barra inferior pegajosa ----------
+   Fuera el titulo, la variante y el precio: ya estan arriba y repetirlos
+   solo quita sitio. Queda la foto a la izquierda y el boton rojo. */
+.sticky-add-to-cart__info,
+.sticky-add-to-cart__price{display:none!important}
 
-.up-acc__v{list-style:none;margin:0;padding:0;display:grid;gap:11px}
-.up-acc__v li{display:flex;align-items:baseline;gap:10px}
-.up-acc__v li strong{color:#1c1a17;font-weight:600}
-.up-acc__v li::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
-  background:#c0b6a8;transform:translateY(-2px)}
+.sticky-add-to-cart__bar{gap:12px;align-items:center}
+.sticky-add-to-cart__image{flex:none}
 
-@media(prefers-reduced-motion:reduce){
-  .up-acc__x::before,.up-acc__x::after{transition:none}
+.sticky-add-to-cart__button{
+  flex:1 1 auto;
+  min-width:0;
+  background:#c62828;
+  color:#fff;
+  border-color:#c62828;
+  border-radius:10px;
+  min-height:50px;
+  padding:0 16px;
+  font-size:14px;
+}
+.sticky-add-to-cart__button:hover{background:#ad2222;border-color:#ad2222}
+.sticky-add-to-cart__button .add-to-cart-text{display:inline-flex;align-items:center;gap:9px}
+.sticky-add-to-cart__button .add-to-cart-text__content{display:inline!important}
+.sticky-add-to-cart__button .svg-wrapper{flex:none}
+
+@media(max-width:480px){
+  .sticky-add-to-cart__button{font-size:13px;letter-spacing:.05em;padding:0 12px}
 }
 </style>

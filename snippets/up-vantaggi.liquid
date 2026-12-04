@@ -1,18 +1,15 @@
 {%- comment -%}
-  ÚRSULA PRIVÉE · LOS VENTAJAS DE LA TIENDA
+  ÚRSULA PRIVÉE · LAS VENTAJAS DE LA TIENDA
 
-  Va justo encima de las preguntas frecuentes, en la misma seccion.
-  Antes estaba en un desplegable dentro de la caja de compra; ahora se
-  ve de un vistazo, sin tener que abrir nada.
+  Va encima de las preguntas frecuentes, con el mismo titulo en dos
+  pisos que usan las FAQ (antetitulo en versalitas + titulo en serif
+  con una palabra en cursiva), para que las dos secciones se lean como
+  una sola cosa.
 
-  FORMATO: todos los puntos tienen la misma estructura, titulo corto y
-  una linea de explicacion debajo. Dos columnas en escritorio, una en
-  movil.
+  Es un desplegable: la lista aparece al pulsar. Son cuatro frases
+  cortas, sin desarrollar, con el mismo formato.
 
-  CUIDADO CON LO QUE PROMETE: esto es ahora el unico sitio de la ficha
-  donde la clienta lee el plazo de entrega, quien paga el reso y cuando
-  llega el rimborso. Si se quita de aqui, hay que ponerlo en otro sitio
-  antes de que compre.
+  PARA CAMBIAR LAS VENTAJAS: edita la lista de abajo.
 {%- endcomment -%}
 
 <section class="upv">
@@ -20,79 +17,67 @@
 
     <header class="upv-h">
       <p class="upv-e">Perché comprare qui</p>
-      <h2>I vantaggi di Úrsula Privée</h2>
+      <h2>I vantaggi di <em>Úrsula Privée</em></h2>
     </header>
 
-    <ul class="upv-l">
-      <li>
-        <p class="upv-t">Spedizione gratuita</p>
-        <p class="upv-d">In tutta Italia, senza minimo d'ordine.</p>
-      </li>
-      <li>
-        <p class="upv-t">Consegna a partire da 7 giorni</p>
-        <p class="upv-d">Appena il pacco lascia il magazzino ti arriva via email il
-        numero di tracciamento, per seguirlo passo passo.</p>
-      </li>
-      <li>
-        <p class="upv-t">30 giorni per cambiare idea</p>
-        <p class="upv-d">Hai un mese da quando ricevi l'ordine per restituire il capo,
-        non indossato e con le sue etichette.</p>
-      </li>
-      <li>
-        <p class="upv-t">Spese di reso</p>
-        <p class="upv-d">Sono a carico della cliente. Se il capo arriva difettoso o
-        sbagliato, le sosteniamo noi.</p>
-      </li>
-      <li>
-        <p class="upv-t">Rimborso entro 14 giorni</p>
-        <p class="upv-d">Sullo stesso metodo di pagamento che hai usato.</p>
-      </li>
-      <li>
-        <p class="upv-t">Pagamento sicuro</p>
-        <p class="upv-d">Visa, Mastercard, American Express, Apple Pay e Google Pay.</p>
-      </li>
-      <li>
-        <p class="upv-t">Assistenza in italiano</p>
-        <p class="upv-d">Scrivici e ti rispondiamo noi, senza robot di mezzo.</p>
-      </li>
-      <li>
-        <p class="upv-t">Guida alle taglie su ogni capo</p>
-        <p class="upv-d">Con le misure in centimetri e la taglia italiana
-        corrispondente, per non sbagliare.</p>
-      </li>
-    </ul>
+    <details class="upv-d">
+      <summary class="upv-s">
+        <span>Cosa ci rende diverse</span>
+        <i class="upv-x" aria-hidden="true"></i>
+      </summary>
+      <div class="upv-b">
+        <ul class="upv-l">
+          <li>Massima qualità dei nostri capi</li>
+          <li>I migliori fornitori tessili del mercato</li>
+          <li>Offerte esclusive via email per le nostre clienti</li>
+          <li>Capi che ti faranno sentire <strong>TE</strong></li>
+        </ul>
+      </div>
+    </details>
 
   </div>
 </section>
 
 <style>
-.upv{padding:4px 0 8px}
-.upv-w{max-width:1000px;margin:0 auto;padding:0 20px}
+.upv{padding:38px 0 34px}
+.upv-w{max-width:760px;margin:0 auto;padding:0 20px}
 
-.upv-h{text-align:center;margin:0 0 28px}
-.upv-e{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.18em;
+.upv-h{text-align:center;margin:0 0 24px}
+.upv-e{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.22em;
   text-transform:uppercase;color:#a0968a}
-.upv-h h2{margin:0;font-size:clamp(21px,2.6vw,30px);line-height:1.2;
-  font-weight:500;letter-spacing:-.005em;color:#1c1a17}
+.upv-h h2{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.18;
+  font-weight:400;letter-spacing:-.005em;color:#1c1a17}
+.upv-h h2 em{font-style:italic}
 
-.upv-l{list-style:none;margin:0;padding:0;
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:0 48px}
-.upv-l li{padding:16px 0;border-top:1px solid #ece5dc}
-.upv-l li:nth-child(1),
-.upv-l li:nth-child(2){border-top:0;padding-top:0}
+.upv-d{border-top:1px solid #e3dbd0;border-bottom:1px solid #e3dbd0}
+.upv-s{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 2px;cursor:pointer;list-style:none;
+  font-size:15px;font-weight:500;color:#1c1a17}
+.upv-s::-webkit-details-marker{display:none}
+.upv-s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
+.upv-s:hover{color:#6f655c}
 
-.upv-t{margin:0 0 5px;font-size:14.5px;font-weight:600;line-height:1.35;color:#1c1a17;
-  display:flex;align-items:baseline;gap:9px}
-.upv-t::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
+.upv-x{position:relative;flex:none;width:13px;height:13px;color:currentColor}
+.upv-x::before,.upv-x::after{content:'';position:absolute;background:currentColor;
+  border-radius:2px;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.upv-x::before{top:5.75px;left:0;width:13px;height:1.5px}
+.upv-x::after{left:5.75px;top:0;width:1.5px;height:13px}
+.upv-d[open] .upv-x::after{transform:scaleY(0)}
+
+.upv-b{padding:2px 2px 22px}
+.upv-l{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.upv-l li{display:flex;align-items:baseline;gap:12px;
+  font-size:14.5px;line-height:1.5;color:#4a433c}
+.upv-l li::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
   background:#c0b6a8;transform:translateY(-3px)}
-.upv-d{margin:0 0 0 14px;font-size:13.5px;line-height:1.6;color:#6f655c}
+.upv-l li strong{color:#1c1a17;font-weight:600;letter-spacing:.02em}
 
 @media(max-width:749px){
+  .upv{padding:30px 0 26px}
   .upv-w{padding:0 16px}
-  .upv-h{margin-bottom:20px}
-  .upv-l{grid-template-columns:1fr;gap:0}
-  .upv-l li{padding:14px 0}
-  .upv-l li:nth-child(2){border-top:1px solid #ece5dc;padding-top:14px}
+  .upv-h{margin-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .upv-x::before,.upv-x::after{transition:none}
 }
 </style>
