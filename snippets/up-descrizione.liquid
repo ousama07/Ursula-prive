@@ -63,6 +63,12 @@
 /* El bloque de confianza traia 26 px de margen propio */
 .product-details .italian-benefits{margin:8px 0 2px;gap:8px}
 
+/* Un solo color no es una eleccion: cuando el producto tiene un unico
+   color, la fila entera se oculta. Las demas opciones de un solo valor
+   si se siguen viendo, porque ahi el dato informa (por ejemplo
+   "Taglia: Unica"). */
+.product-details .upv--color.upv--single{display:none}
+
 /* Entre COLORE y TAGLIA, y entre cada etiqueta y sus opciones */
 .product-details .variant-option + .variant-option{margin-top:12px}
 .product-details .variant-option--buttons legend,

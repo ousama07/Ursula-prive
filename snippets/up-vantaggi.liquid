@@ -10,23 +10,28 @@
   cortas, sin desarrollar, con el mismo formato.
 
   PARA CAMBIAR LAS VENTAJAS: edita la lista de abajo.
+
+  OJO CON EL NOMBRE DE LAS CLASES: las de aqui empiezan por 'upvan'.
+  No usar 'upv' a secas: esa clase ya es del selector de color del tema
+  (snippet variant-main-picker) y pisarla mete un hueco enorme debajo
+  de las muestras de color en todas las fichas.
 {%- endcomment -%}
 
-<section class="upv">
-  <div class="upv-w">
+<section class="upvan">
+  <div class="upvan-w">
 
-    <header class="upv-h">
-      <p class="upv-e">Perché comprare qui</p>
+    <header class="upvan-h">
+      <p class="upvan-e">Perché comprare qui</p>
       <h2>I vantaggi di <em>Úrsula Privée</em></h2>
     </header>
 
-    <details class="upv-d">
-      <summary class="upv-s">
+    <details class="upvan-d">
+      <summary class="upvan-s">
         <span>Cosa ci rende diverse</span>
-        <i class="upv-x" aria-hidden="true"></i>
+        <i class="upvan-x" aria-hidden="true"></i>
       </summary>
-      <div class="upv-b">
-        <ul class="upv-l">
+      <div class="upvan-b">
+        <ul class="upvan-l">
           <li>Massima qualità dei nostri capi</li>
           <li>I migliori fornitori tessili del mercato</li>
           <li>Offerte esclusive via email per le nostre clienti</li>
@@ -39,45 +44,45 @@
 </section>
 
 <style>
-.upv{padding:38px 0 34px}
-.upv-w{max-width:760px;margin:0 auto;padding:0 20px}
+.upvan{padding:38px 0 34px}
+.upvan-w{max-width:760px;margin:0 auto;padding:0 20px}
 
-.upv-h{text-align:center;margin:0 0 24px}
-.upv-e{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.22em;
+.upvan-h{text-align:center;margin:0 0 24px}
+.upvan-e{margin:0 0 10px;font-size:11px;font-weight:600;letter-spacing:.22em;
   text-transform:uppercase;color:#a0968a}
-.upv-h h2{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.18;
+.upvan-h h2{margin:0;font-size:clamp(23px,3vw,34px);line-height:1.18;
   font-weight:400;letter-spacing:-.005em;color:#1c1a17}
-.upv-h h2 em{font-style:italic}
+.upvan-h h2 em{font-style:italic}
 
-.upv-d{border-top:1px solid #e3dbd0;border-bottom:1px solid #e3dbd0}
-.upv-s{display:flex;align-items:center;justify-content:space-between;gap:16px;
+.upvan-d{border-top:1px solid #e3dbd0;border-bottom:1px solid #e3dbd0}
+.upvan-s{display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:18px 2px;cursor:pointer;list-style:none;
   font-size:15px;font-weight:500;color:#1c1a17}
-.upv-s::-webkit-details-marker{display:none}
-.upv-s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
-.upv-s:hover{color:#6f655c}
+.upvan-s::-webkit-details-marker{display:none}
+.upvan-s:focus-visible{outline:2px solid #1c1a17;outline-offset:2px}
+.upvan-s:hover{color:#6f655c}
 
-.upv-x{position:relative;flex:none;width:13px;height:13px;color:currentColor}
-.upv-x::before,.upv-x::after{content:'';position:absolute;background:currentColor;
+.upvan-x{position:relative;flex:none;width:13px;height:13px;color:currentColor}
+.upvan-x::before,.upvan-x::after{content:'';position:absolute;background:currentColor;
   border-radius:2px;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
-.upv-x::before{top:5.75px;left:0;width:13px;height:1.5px}
-.upv-x::after{left:5.75px;top:0;width:1.5px;height:13px}
-.upv-d[open] .upv-x::after{transform:scaleY(0)}
+.upvan-x::before{top:5.75px;left:0;width:13px;height:1.5px}
+.upvan-x::after{left:5.75px;top:0;width:1.5px;height:13px}
+.upvan-d[open] .upvan-x::after{transform:scaleY(0)}
 
-.upv-b{padding:2px 2px 22px}
-.upv-l{list-style:none;margin:0;padding:0;display:grid;gap:13px}
-.upv-l li{display:flex;align-items:baseline;gap:12px;
+.upvan-b{padding:2px 2px 22px}
+.upvan-l{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.upvan-l li{display:flex;align-items:baseline;gap:12px;
   font-size:14.5px;line-height:1.5;color:#4a433c}
-.upv-l li::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
+.upvan-l li::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;
   background:#c0b6a8;transform:translateY(-3px)}
-.upv-l li strong{color:#1c1a17;font-weight:600;letter-spacing:.02em}
+.upvan-l li strong{color:#1c1a17;font-weight:600;letter-spacing:.02em}
 
 @media(max-width:749px){
-  .upv{padding:30px 0 26px}
-  .upv-w{padding:0 16px}
-  .upv-h{margin-bottom:18px}
+  .upvan{padding:30px 0 26px}
+  .upvan-w{padding:0 16px}
+  .upvan-h{margin-bottom:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  .upv-x::before,.upv-x::after{transition:none}
+  .upvan-x::before,.upvan-x::after{transition:none}
 }
 </style>
