@@ -1111,6 +1111,7 @@
     },
     "up_ugc": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "Community · foto delle clienti · Giacche",
       "settings": {
         "custom_liquid": "{% render 'up-ugc', grupo: 'giacche' %}",
