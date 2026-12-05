@@ -1152,7 +1152,7 @@
               "type": "custom-liquid",
               "name": "La nostra storia",
               "settings": {
-                "custom_liquid": "{% render 'up-story' %}"
+                "custom_liquid": "<p>Da <strong>42 ANNI</strong>, il piccolo negozio di famiglia Úrsula Privée porta avanti un sogno nato a Roma nel 1984, quando mia nonna Úrsula, a soli 22 anni, iniziò tutto con una semplice macchina da cucire.</p>\n<p>Quel piccolo progetto è diventato una storia condivisa da <strong>TRE GENERAZIONI</strong>: mia nonna, mia madre e io.</p>\n<p>Oggi, però, il nostro sogno rischia di finire. Dopo un <strong>FURTO CHE CI HA PORTATO VIA ANCHE LA MACCHINA DA CUCIRE DI MIA NONNA</strong>, le difficoltà economiche e il peso crescente dei costi, ci troviamo costretti ad affrontare la <strong>CHIUSURA DEL NEGOZIO</strong> e una difficile liquidazione delle ultime collezioni.</p>\n<p>In questo periodo natalizio, mentre le famiglie si riuniscono e si condividono momenti speciali, noi stiamo cercando di salvare ciò che resta di una storia costruita con sacrifici e amore.</p>\n<p><strong>OGNI ACQUISTO PUÒ ESSERE MOLTO PIÙ DI UN SEMPLICE REGALO: PUÒ DIVENTARE UN GESTO CONCRETO DI SOSTEGNO PER UNA PICCOLA FAMIGLIA ITALIANA CHE NON VUOLE VEDERE SVANIRE 42 ANNI DI STORIA.</strong></p>\n<p>Vorremmo raccontarti perché siamo arrivati fin qui, cosa è successo alla nostra famiglia e perché questo Natale potrebbe essere l'ultimo per il negozio di Úrsula.</p>"
               },
               "blocks": {}
             },
@@ -1237,10 +1237,10 @@
               "type": "button",
               "disabled": true,
               "settings": {
-                "label": "Acquista ora",
-                "link": "shopify://collections/all",
+                "label": "LEGGI LA NOSTRA STORIA →",
+                "link": "shopify://pages/713904980303",
                 "open_in_new_tab": false,
-                "style_class": "button-secondary",
+                "style_class": "button-unstyled",
                 "custom_button_background": "{{ settings.color_palette.foreground }}",
                 "custom_button_text": "{{ settings.color_palette.background }}",
                 "custom_button_border": "{{ settings.color_palette.background }}",
