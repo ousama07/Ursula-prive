@@ -50,11 +50,27 @@
 .up-desc__b strong{color:#1c1a17;font-weight:600}
 .up-desc__b ul{margin:0;padding-left:18px;display:grid;gap:7px}
 
-/* ---------- Caja de compra: menos aire ---------- */
-.product-details{gap:10px}
+/* ---------- Caja de compra: menos aire ----------
+   El hueco grande venia de los ajustes de las plantillas (gap del grupo
+   y rellenos de cada bloque), ya puestos a 6 y a 0. Aqui solo se
+   corrigen los margenes que traen por dentro los componentes del tema,
+   que desde la plantilla no se tocan. */
+.product-details{gap:6px}
 .product-details h1,
 .product-details .product-title{margin-block:0}
-.product-details .italian-benefits{margin:14px 0 0;gap:10px}
+.product-details product-price{margin-block:0}
+
+/* El bloque de confianza traia 26 px de margen propio */
+.product-details .italian-benefits{margin:8px 0 2px;gap:8px}
+
+/* Entre COLORE y TAGLIA, y entre cada etiqueta y sus opciones */
+.product-details .variant-option + .variant-option{margin-top:12px}
+.product-details .variant-option--buttons legend,
+.product-details .variant-option--dropdowns > label,
+.product-details .variant-option[data-testid='variant-option-single']{margin-block-end:6px}
+
+/* Los iconos de pago, pegados al boton */
+.product-details .up-pay{margin-top:10px}
 
 /* ---------- Anadir al carrito, en mayusculas ---------- */
 add-to-cart-component button[name='add'],
