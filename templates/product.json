@@ -920,6 +920,7 @@
     },
     "up_ugc": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "Community · foto delle clienti",
       "settings": {
         "custom_liquid": "{% render 'up-ugc' %}",
