@@ -212,6 +212,14 @@
               },
               "blocks": {}
             },
+            "custom_liquid_DLDf8F": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "<div class=\"up-live-activity\">\n  <span class=\"up-live-dot\"></span>\n  <span class=\"up-live-text\">\n    <strong class=\"up-live-red\">ULTIME UNITÀ!</strong>\n    <strong> Approfitta dell'</strong><strong class=\"up-live-red\">OFFERTA.</strong>\n    <strong> Ci sono </strong>\n    <strong id=\"up-live-count\" class=\"up-live-red\">8</strong>\n    <strong> persone connesse </strong>\n    <strong class=\"up-live-red\">ORA STESSO.</strong>\n  </span>\n</div>\n\n<style>\n  .up-live-activity {\n    display: flex;\n    align-items: center;\n    gap: 11px;\n    margin: 14px 0;\n    font-size: 15px;\n    line-height: 1.65;\n    color: #242424;\n    font-family: inherit;\n  }\n\n  .up-live-dot {\n    width: 10px;\n    height: 10px;\n    min-width: 10px;\n    border-radius: 50%;\n    background: #e53935;\n    animation: upBlink 1.2s infinite;\n  }\n\n  .up-live-text strong {\n    font-weight: 700;\n    color: #242424;\n  }\n\n  .up-live-text .up-live-red {\n    color: #d71920;\n    font-weight: 800;\n  }\n\n  @keyframes upBlink {\n    0%, 100% { opacity: 1; }\n    50% { opacity: 0.3; }\n  }\n</style>\n\n<script>\n(function() {\n  const countElement = document.getElementById('up-live-count');\n\n  if (!countElement || countElement.dataset.initialized) return;\n  countElement.dataset.initialized = 'true';\n\n  let currentCount = 8;\n\n  function updateCount() {\n    let nextCount;\n\n    do {\n      nextCount = Math.floor(Math.random() * 5) + 8;\n    } while (nextCount === currentCount);\n\n    currentCount = nextCount;\n    countElement.textContent = currentCount;\n\n    setTimeout(updateCount, Math.floor(Math.random() * 4000) + 4000);\n  }\n\n  setTimeout(updateCount, 4000);\n})();\n</script>"
+              },
+              "blocks": {}
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
@@ -671,6 +679,7 @@
             "variant_picker_R3rGDr",
             "up_size_guide",
             "custom_liquid_ExHLT7",
+            "custom_liquid_DLDf8F",
             "buy_buttons_eYQEYi",
             "up_pay_icons",
             "up_sale_box",
