@@ -911,6 +911,9 @@
       "block_order": [
         "header"
       ],
+      "custom_css": [
+        ".product-badges__badge.color-custom-badge-sale {display: none !important;}"
+      ],
       "name": "Simili · stessa categoria",
       "settings": {
         "pinned_product": "",
