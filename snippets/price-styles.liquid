@@ -60,4 +60,13 @@
   .price-item__group {
     display: inline-block;
   }
+  /* Úrsula Privée – precio de oferta en rojo.
+     Solo se aplica cuando existe precio tachado: el snippet price.liquid
+     añade la clase .price-item__group al precio actual únicamente si hay
+     compare_at_price. Un producto sin rebaja sigue en negro. Afecta a las
+     tarjetas de colección, al buscador, a los recomendados y a la ficha. */
+  .price-item__group.price {
+    color: #c62828;
+  }
+
 {% endstylesheet %}
