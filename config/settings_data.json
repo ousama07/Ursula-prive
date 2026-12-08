@@ -13,7 +13,7 @@
     "logo_height": 64,
     "logo_height_mobile": 52,
     "favicon": "shopify://shop_images/favicon-ursula-prive.png",
-    "page_text_color": "{{ settings.color_palette.foreground }}",
+    "page_text_color": "{{ settings.color_palette.background }}",
     "type_body_font": "instrument_sans_n4",
     "type_subheading_font": "instrument_sans_n4",
     "type_heading_font": "instrument_serif_n4",
