@@ -1,14 +1,21 @@
 {%- comment -%}
-  ÚRSULA PRIVÉE · CAJA DE OFERTA EN LA FICHA DE PRODUCTO
+  ÚRSULA PRIVÉE · CAJA DE OFERTA EN LA FICHA DE PRODUCTO · PRE-NATALE
 
-  La cuenta atras va sincronizada con la barra POST-BLACK FRIDAY del
-  encabezado (snippet up-preblack): mismo ancla y mismo ciclo, asi que las
-  dos marcan siempre el mismo segundo. Si la barra esta en la pagina, lee
-  sus datos; si no, usa los valores de respaldo del script, que son
-  identicos. Se reinicia sola: no desaparece.
+  La cuenta atras va sincronizada con la barra del encabezado (snippet
+  up-preblack): mismo ancla y mismo ciclo, asi que las dos marcan siempre
+  el mismo segundo. Si la barra esta en la pagina, lee sus datos; si no,
+  usa los valores de respaldo del script, que son identicos. Se reinicia
+  sola: no desaparece.
 
   SI CAMBIAS EL CICLO EN up-preblack.liquid, cambia tambien aqui los
   valores de respaldo (UP_ANCLA y UP_ORE, al final del archivo).
+
+  ESCALERA DE DESCUENTOS: los porcentajes de abajo tienen que coincidir
+  con los descuentos automaticos reales de Shopify. A dia de hoy son:
+    - "2 productos 5%"      -> 2 articulos, 5%
+    - "3 productos 10%"     -> 3 articulos, 10%
+    - "Anade 4 y 1 gratis"  -> compras 4, el 5o sale a 0 EUR
+  Si tocas un descuento en Shopify, cambia aqui el texto el mismo dia.
 {%- endcomment -%}
 <style>
   .up-sale-box{background:#fbefed;border:1px solid #dfaaa3;border-radius:5px;
@@ -49,6 +56,19 @@
   .up-sale-tiers li::before{content:'';width:5px;height:5px;border-radius:50%;
     background:#c83229;flex:none;transform:translateY(-2px)}
 
+  /* Escalon destacado: 4 + 1 gratis */
+  .up-sale-tiers li.up-sale-top{margin-top:4px;align-items:center;gap:10px;
+    padding:11px 13px;border-radius:6px;border:1.5px solid #c9a35c;
+    background:linear-gradient(135deg,#fff8ea 0%,#fdeee6 100%);
+    box-shadow:0 2px 10px rgb(154 60 52/.10)}
+  .up-sale-tiers li.up-sale-top::before{display:none}
+  .up-sale-top__ico{width:26px;height:26px;flex:none;color:#b52f27}
+  .up-sale-top__txt{display:flex;flex-direction:column;gap:2px;line-height:1.2}
+  .up-sale-top__a{font-size:13px;font-weight:600;color:#8f4841}
+  .up-sale-top__b{font-size:17px;font-weight:800;letter-spacing:.3px;color:#b52f27;
+    text-transform:uppercase}
+  .up-sale-top__b em{font-style:normal;color:#a8822f}
+
   @keyframes up-pulse{0%,100%{opacity:1}50%{opacity:.35}}
   @media(max-width:480px){
     .up-sale-box{padding:15px}
@@ -56,6 +76,7 @@
     .up-sale-sconto{font-size:18px}
     .up-sale-cd{flex-wrap:wrap;gap:6px}
     .up-sale-cd__g{margin-left:0}
+    .up-sale-top__b{font-size:15px}
   }
 </style>
 
@@ -63,21 +84,21 @@
 
   <div class="up-sale-header">
     <span class="up-sale-dot"></span>
-    <span class="up-sale-label">Úrsula Privée · Post Black Friday</span>
+    <span class="up-sale-label">Úrsula Privée · Speciale Pre-Natale</span>
   </div>
 
   <div class="up-sale-main">
-    <span class="up-sale-number">50%</span>
+    <span class="up-sale-number">4+1</span>
     <div class="up-sale-text">
-      <span class="up-sale-sconto">SCONTO</span>
-      <span class="up-sale-desc">Proroga esclusiva</span>
+      <span class="up-sale-sconto">GRATIS</span>
+      <span class="up-sale-desc">Prendi 4 capi, il 5º lo regaliamo noi</span>
     </div>
   </div>
 
   <p class="up-sale-message">
-    Il Black Friday è finito, ma da Úrsula Privée <strong>continua ancora
-    per poco</strong>: abbiamo prorogato lo sconto esclusivo del
-    <strong>50%</strong> sulla collezione selezionata.
+    Natale si avvicina e i regali li scegli tu: aggiungi <strong>4 capi</strong>
+    al carrello e <strong>il quinto è gratis</strong>, oltre allo
+    <strong>sconto del 50%</strong> già applicato sulla collezione selezionata.
   </p>
 
   <div class="up-sale-divider"></div>
@@ -88,7 +109,7 @@
       <circle cx="12" cy="12" r="9"></circle>
       <path d="M12 7v5l3 2"></path>
     </svg>
-    Proroga a tempo limitato: approfittane prima che finisca!
+    Promozione a tempo limitato: ordina in tempo per le feste!
   </div>
 
   <div class="up-sale-cd" data-upsale-cd hidden>
@@ -107,10 +128,22 @@
   <div class="up-sale-tiers">
     <span class="up-sale-tiers__t">Più capi, più risparmi</span>
     <ul>
-      <li>Acquista <b>2 capi</b> e risparmia il <b>10%</b></li>
-      <li>Acquista <b>3 capi</b> e risparmia il <b>15%</b></li>
-      <li>Acquista <b>4 capi</b> e risparmia il <b>20%</b></li>
-      <li>Acquista <b>5 capi</b> e risparmia il <b>25%</b></li>
+      <li>Acquista <b>2 capi</b> e risparmia il <b>5%</b></li>
+      <li>Acquista <b>3 capi</b> e risparmia il <b>10%</b></li>
+      <li class="up-sale-top">
+        <svg class="up-sale-top__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"></path>
+          <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+          <path d="M12 21V7"></path>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+        </svg>
+        <span class="up-sale-top__txt">
+          <span class="up-sale-top__a">Acquista 4 capi</span>
+          <span class="up-sale-top__b">Il 5º è <em>GRATIS</em></span>
+        </span>
+      </li>
     </ul>
   </div>
 
