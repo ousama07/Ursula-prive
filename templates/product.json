@@ -1131,6 +1131,169 @@
         "padding-block-end": 72
       }
     },
+    "media_with_content_E8hebX": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image",
+            "image": "shopify://shop_images/aiimg_36a7000f3ffe66d648d50423000c36d1-0.jpg",
+            "link": "",
+            "video": "shopify://files/videos/9998209638602698-de5b146b-921e-4f8b-9995-511ecff42968-video_kling_turbo_932531298731294788_1790361397223247715.mp4",
+            "video_loop": true,
+            "video_autoplay": true,
+            "image_position": "cover",
+            "video_position": "cover"
+          },
+          "blocks": {}
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 24
+          },
+          "blocks": {
+            "custom_liquid_ETMyzD": {
+              "type": "custom-liquid",
+              "name": "t:names.custom_liquid",
+              "settings": {
+                "custom_liquid": "{%- doc -%}\n  Úrsula Privée · \"La nostra storia\".\n  El relato completo vive en /pages/nuestra-historia.\n{%- enddoc -%}\n{%- liquid\n  assign ua_t1 = settings.up_story_title_1 | default: 'La nostra'\n  assign ua_t2 = settings.up_story_title_2 | default: 'storia'\n  assign ua_e = settings.up_story_eyebrow | default: 'Chi siamo'\n  assign ua_q = settings.up_story_quote | default: \"Dietro ogni acquisto c'è sempre una persona.\"\n  assign ua_c = 'Leggi la nostra storia completa'\n\n  capture ua_body\n    echo '<p>Da <strong>42 anni</strong>, il piccolo negozio di famiglia Úrsula Privée porta avanti un sogno nato a Roma nel 1984, quando mia nonna Úrsula, a soli 22 anni, iniziò tutto con una semplice macchina da cucire.</p>'\n    echo '<p>Quel piccolo progetto è diventato una storia condivisa da <strong>tre generazioni</strong>: mia nonna, mia madre e io.</p>'\n    echo '<p>Oggi, però, il nostro sogno rischia di finire. Dopo un <strong>furto che ci ha portato via anche la macchina da cucire di mia nonna</strong>, le difficoltà economiche e il peso crescente dei costi, ci troviamo costretti ad affrontare la <strong>chiusura del negozio</strong> e una difficile liquidazione delle ultime collezioni.</p>'\n    echo '<p>In questo periodo natalizio, mentre le famiglie si riuniscono e si condividono momenti speciali, noi stiamo cercando di salvare ciò che resta di una storia costruita con sacrifici e amore.</p>'\n    echo '<p><strong>Ogni acquisto può essere molto più di un semplice regalo: può diventare un gesto concreto di sostegno per una piccola famiglia italiana che non vuole vedere svanire 42 anni di storia.</strong></p>'\n    echo \"<p>Vorremmo raccontarti perché siamo arrivati fin qui, cosa è successo alla nostra famiglia e perché questo Natale potrebbe essere l'ultimo per il negozio di Úrsula.</p>\"\n  endcapture\n\n  assign ua_url = settings.up_story_link\n  if ua_url == blank\n    assign ua_url = pages['nuestra-historia'].url\n  endif\n  if ua_url == blank\n    assign ua_url = routes.all_products_collection_url\n  endif\n  assign ua_txt = ua_t1 | append: ua_t2 | append: ua_q\n-%}\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&text={{ ua_txt | url_encode }}&display=swap\" media=\"print\" onload=\"this.media='all'\">\n<div class=\"uat\">\n  <p class=\"uat-e\">{{ ua_e }}</p>\n  <h2>{{ ua_t1 }} <em>{{ ua_t2 }}</em></h2>\n  <div class=\"uat-b\">{{ ua_body }}</div>\n  <p class=\"uat-q\">{{ ua_q }}</p>\n  <a class=\"uat-c\" href=\"{{ ua_url }}\">{{ ua_c }}<svg viewBox=\"0 0 24 9\" aria-hidden=\"true\"><path d=\"M0 4.5h22M18.5 1l3.5 3.5L18.5 8\" fill=\"none\" stroke=\"currentColor\"/></svg></a>\n</div>\n<style>.uat{--k:#1c1a17;--m:#6f655c;--f:'Cormorant Garamond',Georgia,serif;--e:cubic-bezier(.22,.61,.36,1);max-width:440px;color:var(--k);text-align:left}.uat-e{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--m)}.uat-e:before{content:'';width:28px;height:1px;background:currentColor}.uat h2{margin:0 0 18px;font:300 clamp(2.4rem,4vw,3.6rem)/1 var(--f);color:var(--k);word-break:normal;overflow-wrap:normal}.uat-b p,.uat p{margin:0 0 12px;font-size:15px;line-height:1.7;color:#4a433d}.uat-b p:last-child{margin-bottom:0}.uat .uat-q{display:flex;align-items:center;gap:14px;margin:20px 0 0;font:italic 400 1.35rem/1.2 var(--f);color:var(--k)}.uat-q:before{content:'';flex:none;width:28px;height:1px;background:currentColor}.uat-c{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding-bottom:6px;font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap;color:var(--k);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/28px 1px no-repeat;transition:background-size .9s var(--e)}.uat-c svg{width:24px;height:9px;transition:transform .9s var(--e)}.uat-c:focus-visible{outline:2px solid var(--k);outline-offset:4px}@media(hover:hover){.uat-c:hover{background-size:100% 1px}.uat-c:hover svg{transform:translateX(5px)}}\n<style>\n  .uat {\n    --k: #ffffff;\n    --m: #ffffff;\n  }\n\n  .uat,\n  .uat p,\n  .uat h2,\n  .uat h2 em,\n  .uat strong,\n  .uat .uat-c {\n    color: #ffffff;\n  }\n</style></style>"
+              },
+              "blocks": {}
+            },
+            "custom_liquid_i34JHD": {
+              "type": "custom-liquid",
+              "name": "La nostra storia",
+              "disabled": true,
+              "settings": {
+                "custom_liquid": "{% render 'up-story' %}"
+              },
+              "blocks": {}
+            },
+            "image_HCR3BQ": {
+              "type": "image",
+              "name": "t:names.image",
+              "disabled": true,
+              "settings": {
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_QLGUBg": {
+              "type": "text",
+              "name": "t:names.heading",
+              "disabled": true,
+              "settings": {
+                "text": "<h2>Essenziali di produttività</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_xtdXwb": {
+              "type": "text",
+              "disabled": true,
+              "settings": {
+                "text": "<p>Oggetti che si affiancano ai tuoi strumenti digitali per permetterti di concentrarti sul lavoro più importante.</p>",
+                "width": "fit-content",
+                "max_width": "narrow",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "#ffffff",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_YBQgKW": {
+              "type": "button",
+              "disabled": true,
+              "settings": {
+                "label": "Acquista ora",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button-secondary",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "custom_liquid_ETMyzD",
+            "custom_liquid_i34JHD",
+            "image_HCR3BQ",
+            "text_QLGUBg",
+            "text_xtdXwb",
+            "button_YBQgKW"
+          ]
+        }
+      },
+      "name": "t:names.media_with_text",
+      "settings": {
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "50svh",
+        "section_width": "page-width",
+        "extend_media": true,
+        "background_color": "{{ settings.color_palette.foreground }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "up_story": {
       "type": "media-with-content",
       "blocks": {
@@ -1302,6 +1465,7 @@
     "up_reviews",
     "up_ugc",
     "up_outfit",
+    "media_with_content_E8hebX",
     "up_story",
     "up_faq"
   ]
