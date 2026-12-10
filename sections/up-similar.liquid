@@ -54,8 +54,10 @@
   #
   # PARA AÑADIR OTRA FAMILIA: otro bloque igual con su etiqueta.
   assign ups_tag = ''
-  if ups_cur.tags contains 'product_type:plaid cardigan'
+  assign ups_fam = ''
+  if ups_cur.tags contains 'product_type:plaid cardigan' or ups_cur.title contains 'Cardigan a Quadri'
     assign ups_tag = 'product_type:plaid cardigan'
+    assign ups_fam = 'Cardigan a Quadri'
     assign ups_strict = false
   endif
 
@@ -232,7 +234,10 @@
             {%- if ups_n >= ups_max %}{% break %}{% endif -%}
             {%- unless ups_p.available -%}{% continue %}{%- endunless -%}
             {%- if ups_tag != blank -%}
-              {%- unless ups_p.tags contains ups_tag -%}{% continue %}{%- endunless -%}
+              {%- assign ups_ok = false -%}
+              {%- if ups_p.tags contains ups_tag -%}{%- assign ups_ok = true -%}{%- endif -%}
+              {%- if ups_p.title contains ups_fam -%}{%- assign ups_ok = true -%}{%- endif -%}
+              {%- unless ups_ok -%}{% continue %}{%- endunless -%}
             {%- endif -%}
             {%- liquid
               # No cruzar de seccion: hombre con hombre, mujer con mujer.
