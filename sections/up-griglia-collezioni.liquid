@@ -9,7 +9,26 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign ugc_set = section.settings.collections
+  # Lista de colecciones a pintar, por handle.
+  # Normalmente se coge del ajuste "Collezioni" del editor de temas. Pero ese
+  # ajuste solo resuelve las colecciones que se han elegido a mano en el editor:
+  # si se anade un handle nuevo editando el JSON de la plantilla (por GitHub),
+  # Shopify lo ignora en silencio y la tarjeta no aparece. Por eso existe el
+  # ajuste de texto "handles": si esta relleno, manda el, y define tanto las
+  # colecciones como su orden. Se escriben los handles separados por comas.
+  assign ugc_manual = section.settings.handles | default: '' | strip
+  if ugc_manual != blank
+    assign ugc_set = ugc_manual | replace: ' ', '' | split: ','
+  else
+    capture ugc_tmp
+      for ugc_c in section.settings.collections
+        echo ugc_c.handle
+        echo ','
+      endfor
+    endcapture
+    assign ugc_set = ugc_tmp | strip | split: ','
+  endif
+
   assign ugc_ratio = '4 / 5'
   if section.settings.image_ratio == 'square'
     assign ugc_ratio = '1 / 1'
@@ -40,8 +59,12 @@
 
     {%- if ugc_set.size > 0 -%}
       <div class="ugc-grid">
-        {%- for c in ugc_set -%}
+        {%- for ugc_h in ugc_set -%}
           {%- liquid
+            assign c = collections[ugc_h]
+            if c == blank or c.handle == blank
+              continue
+            endif
             assign ci = c.image
             if ci == blank
               assign cp = c.products | first
@@ -96,6 +119,7 @@
     { "type": "text", "id": "heading", "label": "Titulo", "default": "Collezione" },
     { "type": "richtext", "id": "intro", "label": "Texto de introduccion (opcional)" },
     { "type": "collection_list", "id": "collections", "label": "Collezioni", "limit": 20 },
+    { "type": "text", "id": "handles", "label": "Handles (separados por comas)", "info": "Si lo rellenas, manda sobre la lista de arriba y define tambien el orden. Util para anadir colecciones nuevas sin pasar por el editor." },
     {
       "type": "select", "id": "image_ratio", "label": "Forma de las fotos", "default": "portrait",
       "options": [

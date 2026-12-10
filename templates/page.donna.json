@@ -15,7 +15,6 @@
         "eyebrow": "Úrsula Privée",
         "heading": "Collezione Donna",
         "collections": [
-          "cardigan-a-quadri",
           "mosaicos",
           "completi-3-pezzi",
           "conjuntos-americanas",
@@ -27,9 +26,12 @@
           "bolsos",
           "joyeria"
         ],
-        "image_ratio": "portrait"
+        "image_ratio": "portrait",
+        "handles": "mosaicos,completi-3-pezzi,conjuntos-americanas,vestidos,americanas,jerseys,cardigan-a-quadri,capispalla,calzado,bolsos,joyeria"
       }
     }
   },
-  "order": ["griglia"]
+  "order": [
+    "griglia"
+  ]
 }
