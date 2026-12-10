@@ -720,7 +720,7 @@
         "media_height": "auto",
         "section_width": "page-width",
         "extend_media": true,
-        "background_color": "{{ settings.color_palette.color3 }}",
+        "background_color": "{{ settings.color_palette.foreground }}",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
