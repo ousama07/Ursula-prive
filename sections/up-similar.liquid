@@ -46,13 +46,12 @@
   # fichas sueltas (los cardigan a quadri: 18 colores). En su ficha lo que
   # mejor funciona es enseñar los otros colores, no otra categoria.
   #
-  # Se detectan por ETIQUETA y no por coleccion a proposito. La coleccion
-  # 'cardigan-a-quadri' existe y su pagina funciona, pero el tema no la ve
-  # en Liquid: ni collections['cardigan-a-quadri'] ni producto.collections
-  # la devuelven. Las etiquetas si llegan siempre, asi que la familia se
-  # resuelve con ellas y el carrusel se llena recorriendo el catalogo.
+  # Se detectan por ETIQUETA (y por el titulo, como respaldo) en vez de por
+  # coleccion, porque asi la regla sigue valiendo aunque un producto de la
+  # familia se quede fuera de la coleccion por error. El carrusel se llena
+  # recorriendo el catalogo y quedandose solo con los de la familia.
   #
-  # PARA AÑADIR OTRA FAMILIA: otro bloque igual con su etiqueta.
+  # PARA AÑADIR OTRA FAMILIA: otro bloque igual con su etiqueta y su texto.
   assign ups_tag = ''
   assign ups_fam = ''
   if ups_cur.tags contains 'product_type:plaid cardigan' or ups_cur.title contains 'Cardigan a Quadri'
