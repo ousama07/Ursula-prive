@@ -52,12 +52,15 @@
   # recorriendo el catalogo y quedandose solo con los de la familia.
   #
   # PARA AÑADIR OTRA FAMILIA: otro bloque igual con su etiqueta y su texto.
-  assign ups_tag = ''
-  assign ups_fam = ''
+  assign ups_fam = false
   if ups_cur.tags contains 'product_type:plaid cardigan' or ups_cur.title contains 'Cardigan a Quadri'
-    assign ups_tag = 'product_type:plaid cardigan'
-    assign ups_fam = 'Cardigan a Quadri'
-    assign ups_strict = false
+    assign ups_fam_col = collections['cardigan-a-quadri']
+    if ups_fam_col.products_count > 1
+      assign ups_col = ups_fam_col
+      assign ups_col2 = blank
+      assign ups_strict = true
+      assign ups_fam = true
+    endif
   endif
 
   # 2. Deteccion automatica por categoria
@@ -135,11 +138,10 @@
   if ups_strict or section.settings.pinned_product != blank
     assign ups_rotate = false
   endif
-  # Las familias por etiqueta se buscan en el catalogo entero, de 50 en 50:
-  # 6 vueltas cubren 300 productos. El filtro por etiqueta va lo primero
-  # dentro del bucle, asi que de cada 50 solo se trabajan los que encajan.
-  if ups_tag != blank
-    assign ups_rounds = 6
+  # En una familia el carrusel es SOLO la familia: una sola ronda, sin
+  # relleno con otras categorias. Son 17 companeros, de sobra para llenarlo.
+  if ups_fam
+    assign ups_rounds = 1
   endif
 
   if ups_rotate and ups_col.products_count > ups_max
@@ -208,10 +210,6 @@
       {%- endif -%}
       {%- for ups_round in (1..ups_rounds) -%}
         {%- liquid
-          if ups_tag != blank
-            assign ups_src = collections.all
-            assign ups_src_off = ups_round | minus: 1 | times: 50
-          else
           case ups_round
             when 1
               assign ups_src = ups_col
@@ -226,18 +224,11 @@
               assign ups_src = collections.all
               assign ups_src_off = 0
           endcase
-          endif
         -%}
         {%- if ups_n < ups_max and ups_src != blank -%}
           {% for ups_p in ups_src.products offset: ups_src_off limit: 50 %}
             {%- if ups_n >= ups_max %}{% break %}{% endif -%}
             {%- unless ups_p.available -%}{% continue %}{%- endunless -%}
-            {%- if ups_tag != blank -%}
-              {%- assign ups_ok = false -%}
-              {%- if ups_p.tags contains ups_tag -%}{%- assign ups_ok = true -%}{%- endif -%}
-              {%- if ups_p.title contains ups_fam -%}{%- assign ups_ok = true -%}{%- endif -%}
-              {%- unless ups_ok -%}{% continue %}{%- endunless -%}
-            {%- endif -%}
             {%- liquid
               # No cruzar de seccion: hombre con hombre, mujer con mujer.
               assign ups_p_h = false
