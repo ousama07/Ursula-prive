@@ -41,27 +41,23 @@
     assign ups_strict = true
   endif
 
-  # 1 bis. CARDIGAN A QUADRI
-  # Los cardigan a quadri son 18 variaciones del mismo capo, asi que en su
-  # ficha lo que mejor funciona es enseñar los otros colores. Esta regla
-  # manda sobre la coleccion fijada en la plantilla: comparten plantilla
-  # con los maglioni, que fija 'jerseys', y sin esto en un cardigan
-  # saldrian jerseys en vez de los demas cardigan.
+  # 1 bis. FAMILIAS POR ETIQUETA
+  # Hay productos que son muchas variaciones del mismo capo vendidas como
+  # fichas sueltas (los cardigan a quadri: 18 colores). En su ficha lo que
+  # mejor funciona es enseñar los otros colores, no otra categoria.
   #
-  # OJO con el porque de recorrer ups_cur.collections en vez de escribir
-  # collections['cardigan-a-quadri']: esa busqueda global devuelve vacio
-  # para esta coleccion (Shopify no la expone por handle al tema, aunque
-  # su pagina /collections/cardigan-a-quadri funcione). Cogiendo el objeto
-  # de las colecciones del propio producto si llega bien. Si algun dia
-  # Shopify lo arregla, las dos formas valen; esta sigue funcionando.
-  for ups_c1 in ups_cur.collections
-    if ups_c1.handle == 'cardigan-a-quadri'
-      assign ups_col = ups_c1
-      assign ups_col2 = collections['jerseys']
-      assign ups_strict = false
-      break
-    endif
-  endfor
+  # Se detectan por ETIQUETA y no por coleccion a proposito. La coleccion
+  # 'cardigan-a-quadri' existe y su pagina funciona, pero el tema no la ve
+  # en Liquid: ni collections['cardigan-a-quadri'] ni producto.collections
+  # la devuelven. Las etiquetas si llegan siempre, asi que la familia se
+  # resuelve con ellas y el carrusel se llena recorriendo el catalogo.
+  #
+  # PARA AÑADIR OTRA FAMILIA: otro bloque igual con su etiqueta.
+  assign ups_tag = ''
+  if ups_cur.tags contains 'product_type:plaid cardigan'
+    assign ups_tag = 'product_type:plaid cardigan'
+    assign ups_strict = false
+  endif
 
   # 2. Deteccion automatica por categoria
   if ups_col == blank
@@ -138,6 +134,13 @@
   if ups_strict or section.settings.pinned_product != blank
     assign ups_rotate = false
   endif
+  # Las familias por etiqueta se buscan en el catalogo entero, de 50 en 50:
+  # 6 vueltas cubren 300 productos. El filtro por etiqueta va lo primero
+  # dentro del bucle, asi que de cada 50 solo se trabajan los que encajan.
+  if ups_tag != blank
+    assign ups_rounds = 6
+  endif
+
   if ups_rotate and ups_col.products_count > ups_max
     assign ups_range = ups_col.products_count | minus: ups_max | plus: 1
     assign ups_hour = 'now' | date: '%H' | times: 1
@@ -204,6 +207,10 @@
       {%- endif -%}
       {%- for ups_round in (1..ups_rounds) -%}
         {%- liquid
+          if ups_tag != blank
+            assign ups_src = collections.all
+            assign ups_src_off = ups_round | minus: 1 | times: 50
+          else
           case ups_round
             when 1
               assign ups_src = ups_col
@@ -218,11 +225,15 @@
               assign ups_src = collections.all
               assign ups_src_off = 0
           endcase
+          endif
         -%}
         {%- if ups_n < ups_max and ups_src != blank -%}
           {% for ups_p in ups_src.products offset: ups_src_off limit: 50 %}
             {%- if ups_n >= ups_max %}{% break %}{% endif -%}
             {%- unless ups_p.available -%}{% continue %}{%- endunless -%}
+            {%- if ups_tag != blank -%}
+              {%- unless ups_p.tags contains ups_tag -%}{% continue %}{%- endunless -%}
+            {%- endif -%}
             {%- liquid
               # No cruzar de seccion: hombre con hombre, mujer con mujer.
               assign ups_p_h = false
