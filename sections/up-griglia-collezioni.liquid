@@ -16,18 +16,25 @@
   # Shopify lo ignora en silencio y la tarjeta no aparece. Por eso existe el
   # ajuste de texto "handles": si esta relleno, manda el, y define tanto las
   # colecciones como su orden. Se escriben los handles separados por comas.
-  assign ugc_manual = section.settings.handles | default: '' | strip
+  capture ugc_tmp
+    for ugc_c in section.settings.collections
+      echo ugc_c.handle
+      echo ','
+    endfor
+  endcapture
+  assign ugc_base = ugc_tmp | strip
+
+  assign ugc_manual = section.settings.handles | default: '' | replace: ' ', '' | strip
   if ugc_manual != blank
-    assign ugc_set = ugc_manual | replace: ' ', '' | split: ','
-  else
-    capture ugc_tmp
-      for ugc_c in section.settings.collections
-        echo ugc_c.handle
-        echo ','
-      endfor
-    endcapture
-    assign ugc_set = ugc_tmp | strip | split: ','
+    assign ugc_extra = ugc_manual | split: ','
+    for ugc_h in ugc_extra
+      unless ugc_base contains ugc_h
+        assign ugc_base = ugc_base | append: ugc_h | append: ','
+      endunless
+    endfor
   endif
+
+  assign ugc_set = ugc_base | split: ','
 
   assign ugc_ratio = '4 / 5'
   if section.settings.image_ratio == 'square'
@@ -119,7 +126,7 @@
     { "type": "text", "id": "heading", "label": "Titulo", "default": "Collezione" },
     { "type": "richtext", "id": "intro", "label": "Texto de introduccion (opcional)" },
     { "type": "collection_list", "id": "collections", "label": "Collezioni", "limit": 20 },
-    { "type": "text", "id": "handles", "label": "Handles (separados por comas)", "info": "Si lo rellenas, manda sobre la lista de arriba y define tambien el orden. Util para anadir colecciones nuevas sin pasar por el editor." },
+    { "type": "text", "id": "handles", "label": "Handles (separados por comas)", "info": "Se anaden al final de la lista de arriba, sin repetir las que ya esten. Util para colecciones nuevas que el selector de arriba todavia no encuentra." },
     {
       "type": "select", "id": "image_ratio", "label": "Forma de las fotos", "default": "portrait",
       "options": [
