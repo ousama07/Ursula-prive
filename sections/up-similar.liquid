@@ -170,25 +170,23 @@
 
 <style>
   /* ETIQUETA "IN OFFERTA" EN LAS TARJETAS DEL CARRUSEL
-     El tema solo pinta la etiqueta cuando la seccion le pasa una posicion
-     (settings.badge_position). La rejilla de coleccion se la pasa; este
-     carrusel monta las tarjetas por su cuenta y no, asi que la etiqueta se
-     colaba sin sitio y no se veia. Aqui se le da posicion y color.
-     Solo afecta a lo que hay dentro de .up-similar. */
-  .up-similar .card-gallery { position: relative; }
-  .up-similar .product-badges {
+     La etiqueta del tema no llega a pintarse en estas tarjetas: el bloque de
+     la galeria solo la emite cuando la seccion le pasa su configuracion de
+     badges, y este carrusel monta las tarjetas por su cuenta. Asi que la
+     ponemos aqui, mirando nosotros mismos si el producto tiene precio
+     tachado. Y se esconde la del tema por si algun dia si apareciera, para
+     no acabar con dos. */
+  .up-similar .resource-list__item { position: relative; }
+  .up-similar .product-badges { display: none !important; }
+
+  .up-similar .upsim-badge {
     position: absolute;
     top: 10px;
     inset-inline-start: 10px;
-    z-index: 2;
-    display: flex;
-    gap: 6px;
+    z-index: 3;
     pointer-events: none;
-  }
-  .up-similar .product-badges__badge {
     background: #c62828;
     color: #fff;
-    border: 0;
     border-radius: 999px;
     padding: 5px 11px;
     font-size: 11px;
@@ -196,15 +194,14 @@
     letter-spacing: .04em;
     line-height: 1;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgb(0 0 0 / .14);
+    box-shadow: 0 2px 8px rgb(0 0 0 / .16);
   }
-  /* Agotado se queda en oscuro, que en rojo pareceria una oferta */
-  .up-similar .product-badges__badge.color-custom-badge-sold-out {
-    background: #2a2622;
-  }
+  /* Agotado en oscuro: en rojo pareceria una oferta y es lo contrario */
+  .up-similar .upsim-badge--out { background: #2a2622; }
+
   @media (max-width: 480px) {
-    .up-similar .product-badges { top: 8px; inset-inline-start: 8px; }
-    .up-similar .product-badges__badge { padding: 4px 9px; font-size: 10px; }
+    .up-similar .upsim-badge { top: 8px; inset-inline-start: 8px;
+      padding: 4px 9px; font-size: 10px; }
   }
 </style>
 
@@ -286,6 +283,11 @@
               {%- assign ups_seen = ups_seen | append: ups_p.id | append: ',' -%}
               {%- assign ups_n = ups_n | plus: 1 -%}
               <div class="resource-list__item">
+                {%- if ups_p.available == false -%}
+                  <span class="upsim-badge upsim-badge--out">Esaurito</span>
+                {%- elsif ups_p.compare_at_price > ups_p.price -%}
+                  <span class="upsim-badge">In offerta</span>
+                {%- endif -%}
                 {% content_for 'block',
                   type: '_product-card',
                   id: 'static-product-card',
