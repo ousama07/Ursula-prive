@@ -44,8 +44,12 @@
   assign upb_p2 = upb_base | times: 2
   assign upb_c2 = upb_cmp | times: 2
 
-  # Lote 3: cinco prendas, pagas cuatro
-  assign upb_p5 = upb_base | times: 4
+  # Lote 3: cinco prendas con el 25% del descuento automatico
+  # "Aggiungi 5 e risparmia il 25%". El descuento se calcula aparte y se
+  # resta, para que el redondeo caiga igual que en el carrito de Shopify.
+  assign upb_d5 = 25
+  assign upb_desc5 = upb_base | times: 5 | times: upb_d5 | divided_by: 100
+  assign upb_p5 = upb_base | times: 5 | minus: upb_desc5
   assign upb_c5 = upb_cmp | times: 5
 
   # Ahorro en porcentaje sobre el precio de comparacion
@@ -54,7 +58,7 @@
   assign upb_s5 = upb_c5 | minus: upb_p5 | times: 100 | divided_by: upb_c5
 
   # Cuanto se ahorra en euros con el lote de cinco frente a comprar 5 sueltos
-  assign upb_ahorro5 = upb_base | times: 5 | minus: upb_p5
+  assign upb_ahorro5 = upb_desc5
 -%}
 
 {%- capture upb_json -%}
@@ -115,7 +119,7 @@
     <span class="upb__head">
       <span class="upb__radio" aria-hidden="true"></span>
       <span class="upb__txt">
-        <b class="upb__name upb__name--big">Prendi 5, paghi 4</b>
+        <b class="upb__name upb__name--big">5 Maglioni</b>
         <span class="upb__sub upb__sub--hot">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
             <path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"></path>
@@ -124,7 +128,7 @@
             <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
             <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
           </svg>
-          Il 5º maglione te lo regaliamo noi
+          Il massimo dello sconto: {{ upb_d5 }}% in più
         </span>
       </span>
       <span class="upb__prices">
