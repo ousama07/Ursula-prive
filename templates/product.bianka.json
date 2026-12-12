@@ -670,7 +670,7 @@
             },
             "up_bundle": {
               "type": "custom-liquid",
-              "name": "Pacchetti",
+              "name": "Pacchetti ",
               "settings": {
                 "custom_liquid": "{% render 'up-bundle' %}"
               },
