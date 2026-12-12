@@ -168,6 +168,46 @@
 {% render 'product-badges-styles' %}
 {% render 'resource-list-styles' %}
 
+<style>
+  /* ETIQUETA "IN OFFERTA" EN LAS TARJETAS DEL CARRUSEL
+     El tema solo pinta la etiqueta cuando la seccion le pasa una posicion
+     (settings.badge_position). La rejilla de coleccion se la pasa; este
+     carrusel monta las tarjetas por su cuenta y no, asi que la etiqueta se
+     colaba sin sitio y no se veia. Aqui se le da posicion y color.
+     Solo afecta a lo que hay dentro de .up-similar. */
+  .up-similar .card-gallery { position: relative; }
+  .up-similar .product-badges {
+    position: absolute;
+    top: 10px;
+    inset-inline-start: 10px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .up-similar .product-badges__badge {
+    background: #c62828;
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgb(0 0 0 / .14);
+  }
+  /* Agotado se queda en oscuro, que en rojo pareceria una oferta */
+  .up-similar .product-badges__badge.color-custom-badge-sold-out {
+    background: #2a2622;
+  }
+  @media (max-width: 480px) {
+    .up-similar .product-badges { top: 8px; inset-inline-start: 8px; }
+    .up-similar .product-badges__badge { padding: 4px 9px; font-size: 10px; }
+  }
+</style>
+
 <div class="up-similar" {{ section.shopify_attributes }}>
   <div class="section-background"></div>
   <div
