@@ -28,8 +28,9 @@
     assign upb_cmp = upb_base
   endif
 
-  # Descuento del segundo lote, en porcentaje (el de Shopify para 2 uds)
-  assign upb_d2 = 5
+  # Descuento del segundo lote, en porcentaje. Tiene que ser el mismo que el
+  # descuento automatico "Aggiungi 2 e risparmia il 10%" que hay en Shopify.
+  assign upb_d2 = 10
 
   # Lote 1
   assign upb_p1 = upb_base
@@ -134,11 +135,6 @@
   </label>
 
   <div class="upb__foot">
-    <div class="upb__tot">
-      <span class="upb__tot-lbl">Totale</span>
-      <b class="upb__tot-now" data-upb-total>{{ upb_p5 | money }}</b>
-      <s class="upb__tot-was" data-upb-twas>{{ upb_c5 | money }}</s>
-    </div>
     <button type="button" class="upb__cta" data-upb-add>
       <span data-upb-cta-txt>AGGIUNGI AL CARRELLO</span>
     </button>
@@ -214,10 +210,6 @@
     color:var(--rosso);letter-spacing:.02em}
 
   .upb__foot{margin-top:4px}
-  .upb__tot{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
-  .upb__tot-lbl{font-size:12.5px;color:#7d7368;font-weight:600}
-  .upb__tot-now{font-size:21px;font-weight:800;color:#1d1d1d}
-  .upb__tot-was{font-size:14px;color:#9b9186;text-decoration-color:#c5bcb0}
   .upb__cta{width:100%;min-height:52px;border:0;border-radius:10px;background:#1d1d1d;
     color:#fff;font-size:15px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
     cursor:pointer;transition:background .15s,transform .05s}
@@ -297,14 +289,37 @@
   const refresh = () => {
     const tier = root.querySelector('input[name="upb-tier"]:checked').value;
     buildRows(tier);
-    root.querySelector('[data-upb-total]').textContent = money(TIER[tier].p);
-    root.querySelector('[data-upb-twas]').textContent = money(TIER[tier].c);
   };
 
   root.querySelectorAll('input[name="upb-tier"]').forEach(r => {
     r.addEventListener('change', refresh);
   });
   refresh();
+
+  // --- Abrir el carrito lateral ---
+  // El tema escucha el evento estandar de Shopify: al recibirlo, el bloque de
+  // lineas del carrito se vuelve a pintar solo y el cajon se abre si lleva el
+  // atributo auto-open. El nombre del evento se saca del propio modulo del
+  // tema para no escribirlo a mano. Si algo de eso falla, se abre a mano con
+  // Shopify.actions.openCart, que es la via publica del tema.
+  const abrirCarrito = async () => {
+    try {
+      const mod = await import('https://cdn.shopify.com/storefront/standard-events.js');
+      const nombre = (mod.StandardEvents && mod.StandardEvents.cartLinesUpdate) || 'cart:lines:update';
+      const ev = new CustomEvent(nombre, { bubbles: true, detail: { source: 'up-bundle' } });
+      ev.action = 'add';
+      document.dispatchEvent(ev);
+    } catch (e) { /* seguimos: abajo se abre a mano */ }
+
+    await new Promise(r => setTimeout(r, 180));
+    const cajon = document.querySelector('theme-drawer#cart-drawer');
+    if (cajon && cajon.hasAttribute('open')) return;
+    if (window.Shopify && window.Shopify.actions && window.Shopify.actions.openCart) {
+      window.Shopify.actions.openCart();
+    } else if (cajon && typeof cajon.open === 'function') {
+      cajon.open();
+    }
+  };
 
   // --- Añadir al carrito ---
   const btn = root.querySelector('[data-upb-add]');
@@ -339,7 +354,11 @@
         body: JSON.stringify({ items })
       });
       if (!r.ok) throw new Error(await r.text());
-      window.location.href = '/cart';
+      await abrirCarrito();
+      btn.disabled = false;
+      txt.textContent = 'AGGIUNGI AL CARRELLO';
+      note.textContent = 'Lo sconto si applica da solo nel carrello.';
+      note.style.color = '';
     } catch (e) {
       btn.disabled = false;
       txt.textContent = 'AGGIUNGI AL CARRELLO';
