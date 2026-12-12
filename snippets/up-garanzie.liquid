@@ -33,45 +33,48 @@
 
     <article class="upg__slide">
       <span class="upg__ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+        <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2.5 4.5 5.8v5.3c0 4.6 3.1 8.9 7.5 10.4 4.4-1.5 7.5-5.8 7.5-10.4V5.8z"></path>
-          <path d="m8.9 11.9 2.1 2.1 4.1-4.1"></path>
+          <rect x="1.5" y="4.5" width="29" height="21" rx="2.5"></rect>
+          <path d="M1.5 11.5h29"></path>
+          <path d="M6.5 19.5h6"></path>
+          <path d="M31.5 13.2l6 2.3v4.1c0 3.6-2.4 6.9-6 8.1-3.6-1.2-6-4.5-6-8.1v-4.1z"
+            fill="#fff"></path>
+          <path d="m29.1 19.9 1.8 1.8 3.4-3.4"></path>
         </svg>
       </span>
       <h3 class="upg__t">Pagamenti sicuri</h3>
-      <p class="upg__p">Paga con carta, PayPal, Apple&nbsp;Pay o Google&nbsp;Pay. I dati
-        della tua carta viaggiano cifrati e non passano mai dai nostri server:
-        li gestisce direttamente il circuito di pagamento.</p>
+      <p class="upg__p">Acquista in tutta tranquillità con la tua carta. Voglio
+        che tu ti senta sicura a ogni passaggio, dal primo clic alla consegna.</p>
     </article>
 
     <article class="upg__slide">
       <span class="upg__ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+        <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 14 4.5 9.5 9 5"></path>
-          <path d="M4.5 9.5h9a6 6 0 0 1 0 12H8"></path>
+          <path d="M14.5 9.5 8 16l6.5 6.5"></path>
+          <path d="M8 16h13a8 8 0 0 1 0 16h-6"></path>
         </svg>
       </span>
       <h3 class="upg__t">Reso entro 30 giorni</h3>
-      <p class="upg__p">Provalo con calma a casa tua. Se non è come te lo
-        aspettavi, hai 30&nbsp;giorni dalla consegna per restituirlo e ricevere
-        il rimborso. Senza spiegazioni da dare.</p>
+      <p class="upg__p">Prenditi trenta giorni interi per esserne certa.
+        Provalo a casa, mettilo, vivici dentro. Se non è quello giusto per te,
+        rimandamelo e ti rimborso tutto. Senza domande.</p>
     </article>
 
     <article class="upg__slide">
       <span class="upg__ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+        <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="1.6"
           stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2.8 6.5h10.4v9.8H2.8z"></path>
-          <path d="M13.2 10.2h3.6l2.9 3v3.1h-6.5z"></path>
-          <circle cx="6.6" cy="18" r="1.8"></circle>
-          <circle cx="16.6" cy="18" r="1.8"></circle>
+          <path d="M2.5 7.5h19v14h-19z"></path>
+          <path d="M21.5 12.5h6l5 5v4h-11z"></path>
+          <circle cx="9" cy="24.5" r="3"></circle>
+          <circle cx="26" cy="24.5" r="3"></circle>
         </svg>
       </span>
       <h3 class="upg__t">Spedizione gratuita</h3>
-      <p class="upg__p">Spedizione gratuita in tutta Italia, senza ordine
-        minimo. Prepariamo il pacco in 24&nbsp;ore nei giorni lavorativi.</p>
+      <p class="upg__p">La spedizione è gratuita in tutta Italia, senza ordine
+        minimo. Il pacco parte entro 24 ore nei giorni lavorativi.</p>
     </article>
 
   </div>
@@ -80,9 +83,13 @@
 </section>
 
 <style>
-  .upg{--upg-crema:#faf6f0;--upg-linea:#e8dfd3;--upg-testo:#2a2622;--upg-soft:#6f655c;
+  /* Tipografia de palo seco a proposito: el titulo en serif de la marca se
+     leia como un adorno, y aqui lo que importa es que la frase se entienda
+     de un vistazo. */
+  .upg{--upg-crema:#faf6f0;--upg-linea:#e8dfd3;--upg-testo:#1a1a1a;--upg-soft:#4a4442;
+    --upg-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
     background:var(--upg-crema);border-top:1px solid var(--upg-linea);
-    padding:46px 0 38px;margin:0;font-family:inherit;color:var(--upg-testo)}
+    padding:52px 0 40px;margin:0;color:var(--upg-testo)}
 
   .upg__track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;
     overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
@@ -90,31 +97,32 @@
   .upg__track::-webkit-scrollbar{display:none}
 
   .upg__slide{scroll-snap-align:center;display:flex;flex-direction:column;
-    align-items:center;text-align:center;gap:14px;
-    padding:0 clamp(24px,7vw,64px);max-width:720px;margin:0 auto;width:100%;
+    align-items:center;text-align:center;gap:16px;
+    padding:0 clamp(26px,7vw,64px);max-width:640px;margin:0 auto;width:100%;
     box-sizing:border-box}
 
-  .upg__ico{display:grid;place-items:center;width:52px;height:52px;flex:none;
-    border-radius:50%;background:#fff;border:1px solid var(--upg-linea);
-    color:#8f1a26}
-  .upg__ico svg{width:25px;height:25px}
+  /* Icono de linea, sin circulo y grande, como el de la referencia */
+  .upg__ico{display:block;color:var(--upg-testo)}
+  .upg__ico svg{width:52px;height:42px;display:block}
 
-  .upg__t{margin:0;font-size:15px;font-weight:700;letter-spacing:.14em;
-    text-transform:uppercase;line-height:1.3}
-  .upg__p{margin:0;font-size:14.5px;line-height:1.65;color:var(--upg-soft);
-    max-width:46ch}
+  .upg__t{margin:0;font-family:var(--upg-sans);font-size:15px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;line-height:1.3;
+    color:var(--upg-testo)}
+  .upg__p{margin:0;font-family:var(--upg-sans);font-size:15px;line-height:1.7;
+    color:var(--upg-soft);max-width:40ch;font-weight:400}
 
-  .upg__dots{display:flex;align-items:center;justify-content:center;gap:9px;
-    margin-top:26px}
+  .upg__dots{display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:28px}
   .upg__dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;
-    background:#d3c9bc;cursor:pointer;transition:background .2s,transform .2s}
-  .upg__dot[aria-selected="true"]{background:#2a2622;transform:scale(1.25)}
-  .upg__dot:focus-visible{outline:2px solid #2a2622;outline-offset:3px}
+    background:#d3c9bc;cursor:pointer;transition:background .25s,transform .25s}
+  .upg__dot[aria-selected="true"]{background:#1a1a1a;transform:scale(1.3)}
+  .upg__dot:focus-visible{outline:2px solid #1a1a1a;outline-offset:3px}
 
   @media(max-width:480px){
-    .upg{padding:38px 0 32px}
-    .upg__t{font-size:13.5px;letter-spacing:.12em}
-    .upg__p{font-size:14px}
+    .upg{padding:42px 0 34px}
+    .upg__ico svg{width:46px;height:37px}
+    .upg__t{font-size:14px}
+    .upg__p{font-size:14.5px}
   }
 </style>
 
@@ -137,7 +145,7 @@
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-label', 'Garanzia ' + (i + 1));
     b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-    b.addEventListener('click', () => { parar(); ir(i); });
+    b.addEventListener('click', () => { pausar(); ir(i); });
     dotsBox.append(b);
     return b;
   });
@@ -159,15 +167,23 @@
   }, { passive: true });
 
   // Pasa solo, y se para en cuanto la persona toca algo.
+  // Pasa solo cada 5 segundos. Si la persona toca o desliza, se para un
+  // momento y vuelve a andar a los 9 segundos: asi no le quitamos el control
+  // pero el carrusel no se queda congelado para siempre.
   const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let auto = null;
+  let auto = null, reanudar = null;
   const parar = () => { if (auto) { clearInterval(auto); auto = null; } };
   const arrancar = () => {
     if (quieto || auto) return;
-    auto = setInterval(() => ir((activo + 1) % slides.length), 6000);
+    auto = setInterval(() => ir((activo + 1) % slides.length), 5000);
+  };
+  const pausar = () => {
+    parar();
+    clearTimeout(reanudar);
+    reanudar = setTimeout(arrancar, 9000);
   };
   ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(e =>
-    track.addEventListener(e, parar, { passive: true })
+    track.addEventListener(e, pausar, { passive: true })
   );
 
   // Solo se mueve mientras se ve en pantalla
