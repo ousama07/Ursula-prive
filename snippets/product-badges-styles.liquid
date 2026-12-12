@@ -48,4 +48,26 @@
     padding-block: var(--badge-rectangle-padding-block);
     padding-inline: var(--badge-rectangle-padding-inline);
   }
+
+  /* ÚRSULA PRIVÉE
+     La etiqueta de oferta va en rojo, el mismo de los precios rebajados y el
+     mismo que lleva la etiqueta del carrusel de recomendados. Antes salia en
+     el color3 de la paleta, que es el amarillo de la marca, y se confundia
+     con un adorno en vez de leerse como una rebaja.
+     Se tocan tambien las variables de color porque el tema pinta el fondo y
+     el texto con ellas, no con valores fijos. */
+  .product-badges__badge.color-custom-badge-sale {
+    --color-background: #c62828;
+    --color-foreground: #ffffff;
+    background: #c62828;
+    color: #ffffff;
+  }
+
+  /* Agotado se queda oscuro: en rojo pareceria una oferta */
+  .product-badges__badge.color-custom-badge-sold-out {
+    --color-background: #2a2622;
+    --color-foreground: #ffffff;
+    background: #2a2622;
+    color: #ffffff;
+  }
 {% endstylesheet %}
