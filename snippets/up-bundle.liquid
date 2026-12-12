@@ -72,7 +72,7 @@
 <div class="upb" data-upb>
   <script type="application/json" data-upb-data>{{ upb_json }}</script>
 
-  <p class="upb__lead">Scegli il tuo pacchetto</p>
+  <p class="upb__lead"><span>Scegli il tuo pacchetto</span></p>
 
   {%- comment -%} ---------- LOTE 1 ---------- {%- endcomment -%}
   <label class="upb__opt" data-upb-opt="1">
@@ -160,8 +160,12 @@
 
   .upb{--rosso:#b3202f;--oro:#c9a35c;--crema:#fdf7ee;--linea:#e3dcd2;
     font-family:inherit;margin:14px 0 4px;display:grid;gap:9px}
-  .upb__lead{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.1em;
+  /* El titulo y la guia de tallas van en la misma linea, uno a cada lado. */
+  .upb__lead{margin:0 0 2px;display:flex;align-items:baseline;justify-content:space-between;
+    gap:16px;font-size:12px;font-weight:700;letter-spacing:.1em;
     text-transform:uppercase;color:#8a7f72}
+  .upb__lead .up-sgt{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;
+    color:#1c1a17;flex:none}
 
   .upb__opt{position:relative;display:block;border:1.5px solid var(--linea);
     border-radius:10px;padding:13px 14px;cursor:pointer;background:#fff;
@@ -302,6 +306,21 @@
     r.addEventListener('change', refresh);
   });
   refresh();
+
+  // --- Guia de tallas al lado del titulo ---
+  // El snippet up-size-guide mete su boton dentro de la etiqueta de la talla
+  // del selector de variantes. En esta ficha ese selector esta oculto, asi que
+  // el boton quedaria invisible: lo traemos a la cabecera de los lotes. Se
+  // mueve el nodo original en vez de pintar otro para no duplicar el dialogo
+  // ni perder el listener, que va pegado al propio boton.
+  const moverGuia = () => {
+    const btn = document.querySelector('[data-up-sgt]');
+    const lead = root.querySelector('.upb__lead');
+    if (btn && lead && !lead.contains(btn)) lead.appendChild(btn);
+  };
+  moverGuia();
+  document.addEventListener('DOMContentLoaded', moverGuia, { once: true });
+  setTimeout(moverGuia, 400);
 
   // --- Abrir el carrito lateral ---
   // El tema escucha el evento estandar de Shopify: al recibirlo, el bloque de
