@@ -36,11 +36,12 @@
   assign upb_p1 = upb_base
   assign upb_c1 = upb_cmp
 
-  # Lote 2
-  assign upb_p2 = upb_base | times: 2 | times: 100 | minus: upb_d2 | divided_by: 100
+  # Lote 2. A PROPOSITO se enseña el precio sin el descuento por cantidad:
+  # 54,90 x 2. En el carrito el cliente pagara menos (se le aplica el 10% del
+  # descuento automatico), y eso no es ningun problema: cobrar menos de lo
+  # anunciado nunca lo es, al reves si. Se hace para que este lote quede
+  # deslucido al lado del de cinco, que es el que tiene que brillar.
   assign upb_p2 = upb_base | times: 2
-  assign upb_desc2 = upb_p2 | times: upb_d2 | divided_by: 100
-  assign upb_p2 = upb_p2 | minus: upb_desc2
   assign upb_c2 = upb_cmp | times: 2
 
   # Lote 3: cinco prendas, pagas cuatro
@@ -98,7 +99,6 @@
       <span class="upb__radio" aria-hidden="true"></span>
       <span class="upb__txt">
         <b class="upb__name">2 Maglioni</b>
-        <span class="upb__sub">Risparmi un {{ upb_d2 }}% in più</span>
       </span>
       <span class="upb__prices">
         <b class="upb__now">{{ upb_p2 | money }}</b>
@@ -111,18 +111,29 @@
   {%- comment -%} ---------- LOTE 3: el que manda ---------- {%- endcomment -%}
   <label class="upb__opt upb__opt--top" data-upb-opt="5">
     <input type="radio" name="upb-tier" value="5" hidden checked>
-    <span class="upb__flag">Il 5º è GRATIS</span>
+    <span class="upb__flag">L'offerta migliore</span>
     <span class="upb__head">
       <span class="upb__radio" aria-hidden="true"></span>
       <span class="upb__txt">
-        <b class="upb__name">Prendi 5, paghi 4</b>
-        <span class="upb__sub upb__sub--hot">Il quinto lo regaliamo noi · {{ upb_s5 }}% di sconto</span>
+        <b class="upb__name upb__name--big">Prendi 5, paghi 4</b>
+        <span class="upb__sub upb__sub--hot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="M20 12v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8"></path>
+            <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+            <path d="M12 21V7"></path>
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+          </svg>
+          Il 5º maglione te lo regaliamo noi
+        </span>
       </span>
       <span class="upb__prices">
-        <b class="upb__now">{{ upb_p5 | money }}</b>
+        <b class="upb__now upb__now--big">{{ upb_p5 | money }}</b>
         <s class="upb__was">{{ upb_c5 | money }}</s>
       </span>
     </span>
+
+    <span class="upb__gain">Risparmi {{ upb_ahorro5 | money }} · {{ upb_s5 }}% di sconto</span>
 
     <span class="upb__urg">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
@@ -172,12 +183,32 @@
     transition:border-color .15s,box-shadow .15s}
   .upb__opt:hover{border-color:#c9bfb0}
   .upb__opt:has(input:checked){border-color:#1d1d1d;box-shadow:0 0 0 1px #1d1d1d}
-  .upb__opt--top{border-color:var(--oro);background:var(--crema)}
-  .upb__opt--top:has(input:checked){border-color:var(--rosso);box-shadow:0 0 0 1.5px var(--rosso)}
+  /* El lote de cinco es el que tiene que llevarse la mirada: fondo calido,
+     borde rojo mas grueso, sombra y un pelin mas grande que los otros dos. */
+  .upb__opt--top{border-width:2px;border-color:var(--rosso);padding:16px 14px 14px;
+    background:linear-gradient(170deg,#fff8ec 0%,#fdf2e6 55%,#fbe9dd 100%);
+    box-shadow:0 6px 22px rgb(179 32 47/.13)}
+  .upb__opt--top:has(input:checked){box-shadow:0 0 0 2px var(--rosso),0 8px 26px rgb(179 32 47/.2)}
 
-  .upb__flag{position:absolute;top:-11px;right:12px;background:var(--rosso);color:#fff;
-    font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-    padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .upb__flag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--rosso);color:#fff;font-size:11px;font-weight:800;letter-spacing:.11em;
+    text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 3px 10px rgb(179 32 47/.35)}
+  @media(prefers-reduced-motion:no-preference){
+    .upb__flag{animation:upb-pulse 2.4s ease-in-out infinite}
+    @keyframes upb-pulse{0%,100%{transform:translateX(-50%) scale(1)}
+      50%{transform:translateX(-50%) scale(1.06)}}
+  }
+
+  .upb__name--big{font-size:19px;letter-spacing:-.01em}
+  .upb__now--big{font-size:23px}
+  .upb__sub--hot{display:flex;align-items:center;gap:5px}
+  .upb__sub--hot svg{width:15px;height:15px;flex:none}
+
+  /* La linea del ahorro en euros, que es el argumento que mas tira */
+  .upb__gain{display:block;margin-top:11px;background:var(--rosso);color:#fff;
+    border-radius:7px;padding:8px 11px;font-size:13.5px;font-weight:800;
+    letter-spacing:.01em;text-align:center}
 
   .upb__head{display:flex;align-items:center;gap:11px}
   .upb__radio{flex:none;width:19px;height:19px;border:2px solid #b9b0a4;border-radius:50%;
