@@ -1,0 +1,370 @@
+{%- comment -%}
+  ÚRSULA PRIVÉE · SELECTOR DE LOTES EN LA FICHA DE PRODUCTO
+
+  Tres opciones de compra. La tercera (4 + 1 de regalo) es la que manda.
+  Al pulsar el boton se añaden al carrito tantas unidades como tenga el
+  lote elegido, cada una con su color y su talla.
+
+  LOS PRECIOS NO SE ESCRIBEN A MANO. Se calculan aqui a partir del precio
+  del producto y de los descuentos automaticos que hay creados en Shopify:
+
+    1 unidad  -> precio normal
+    2 unidades-> -5%   (descuento automatico "2 productos 5%")
+    5 unidades-> pagas 4 (descuento automatico "Anade 4 y 1 gratis")
+
+  SI CAMBIAS ESOS DESCUENTOS EN SHOPIFY, cambia tambien aqui upb_d2 y la
+  formula de upb_p5, o la ficha prometera un precio y el carrito cobrara
+  otro.
+
+  El porcentaje de ahorro tambien se calcula, nunca se escribe: asi no
+  puede quedarse desfasado si cambias el precio del producto.
+{%- endcomment -%}
+
+{%- liquid
+  assign upb_v = product.selected_or_first_available_variant
+  assign upb_base = upb_v.price
+  assign upb_cmp = upb_v.compare_at_price
+  if upb_cmp == blank or upb_cmp < upb_base
+    assign upb_cmp = upb_base
+  endif
+
+  # Descuento del segundo lote, en porcentaje (el de Shopify para 2 uds)
+  assign upb_d2 = 5
+
+  # Lote 1
+  assign upb_p1 = upb_base
+  assign upb_c1 = upb_cmp
+
+  # Lote 2
+  assign upb_p2 = upb_base | times: 2 | times: 100 | minus: upb_d2 | divided_by: 100
+  assign upb_p2 = upb_base | times: 2
+  assign upb_desc2 = upb_p2 | times: upb_d2 | divided_by: 100
+  assign upb_p2 = upb_p2 | minus: upb_desc2
+  assign upb_c2 = upb_cmp | times: 2
+
+  # Lote 3: cinco prendas, pagas cuatro
+  assign upb_p5 = upb_base | times: 4
+  assign upb_c5 = upb_cmp | times: 5
+
+  # Ahorro en porcentaje sobre el precio de comparacion
+  assign upb_s1 = upb_c1 | minus: upb_p1 | times: 100 | divided_by: upb_c1
+  assign upb_s2 = upb_c2 | minus: upb_p2 | times: 100 | divided_by: upb_c2
+  assign upb_s5 = upb_c5 | minus: upb_p5 | times: 100 | divided_by: upb_c5
+
+  # Cuanto se ahorra en euros con el lote de cinco frente a comprar 5 sueltos
+  assign upb_ahorro5 = upb_base | times: 5 | minus: upb_p5
+-%}
+
+{%- capture upb_json -%}
+{
+ "variants":[
+  {%- for v in product.variants -%}
+   {"id":{{ v.id }},"c":{{ v.option1 | json }},"s":{{ v.option2 | json }},"av":{{ v.available }},"img":{{ v.image.src | default: product.featured_image | image_url: width: 160 | json }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+ ],
+ "colors":[{% for o in product.options_with_values[0].values %}{{ o.name | default: o | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+ "sizes":[{% for o in product.options_with_values[1].values %}{{ o.name | default: o | json }}{% unless forloop.last %},{% endunless %}{% endfor %}]
+}
+{%- endcapture -%}
+
+<div class="upb" data-upb>
+  <script type="application/json" data-upb-data>{{ upb_json }}</script>
+
+  <p class="upb__lead">Scegli il tuo pacchetto</p>
+
+  {%- comment -%} ---------- LOTE 1 ---------- {%- endcomment -%}
+  <label class="upb__opt" data-upb-opt="1">
+    <input type="radio" name="upb-tier" value="1" hidden>
+    <span class="upb__head">
+      <span class="upb__radio" aria-hidden="true"></span>
+      <span class="upb__txt">
+        <b class="upb__name">1 Maglione</b>
+        <span class="upb__sub">{{ upb_s1 }}% di sconto</span>
+      </span>
+      <span class="upb__prices">
+        <b class="upb__now">{{ upb_p1 | money }}</b>
+        <s class="upb__was">{{ upb_c1 | money }}</s>
+      </span>
+    </span>
+    <span class="upb__rows" data-upb-rows="1"></span>
+  </label>
+
+  {%- comment -%} ---------- LOTE 2 ---------- {%- endcomment -%}
+  <label class="upb__opt" data-upb-opt="2">
+    <input type="radio" name="upb-tier" value="2" hidden>
+    <span class="upb__head">
+      <span class="upb__radio" aria-hidden="true"></span>
+      <span class="upb__txt">
+        <b class="upb__name">2 Maglioni</b>
+        <span class="upb__sub">Risparmi un {{ upb_d2 }}% in più</span>
+      </span>
+      <span class="upb__prices">
+        <b class="upb__now">{{ upb_p2 | money }}</b>
+        <s class="upb__was">{{ upb_c2 | money }}</s>
+      </span>
+    </span>
+    <span class="upb__rows" data-upb-rows="2"></span>
+  </label>
+
+  {%- comment -%} ---------- LOTE 3: el que manda ---------- {%- endcomment -%}
+  <label class="upb__opt upb__opt--top" data-upb-opt="5">
+    <input type="radio" name="upb-tier" value="5" hidden checked>
+    <span class="upb__flag">Il 5º è GRATIS</span>
+    <span class="upb__head">
+      <span class="upb__radio" aria-hidden="true"></span>
+      <span class="upb__txt">
+        <b class="upb__name">Prendi 4, paghi 4</b>
+        <span class="upb__sub upb__sub--hot">Il quinto lo regaliamo noi · {{ upb_s5 }}% di sconto</span>
+      </span>
+      <span class="upb__prices">
+        <b class="upb__now">{{ upb_p5 | money }}</b>
+        <s class="upb__was">{{ upb_c5 | money }}</s>
+      </span>
+    </span>
+
+    <span class="upb__urg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+      </svg>
+      <span>Offerta di Natale · finisce tra <b data-upb-cd>--:--:--</b></span>
+    </span>
+
+    <span class="upb__rows" data-upb-rows="5"></span>
+  </label>
+
+  <div class="upb__foot">
+    <div class="upb__tot">
+      <span class="upb__tot-lbl">Totale</span>
+      <b class="upb__tot-now" data-upb-total>{{ upb_p5 | money }}</b>
+      <s class="upb__tot-was" data-upb-twas>{{ upb_c5 | money }}</s>
+    </div>
+    <button type="button" class="upb__cta" data-upb-add>
+      <span data-upb-cta-txt>AGGIUNGI AL CARRELLO</span>
+    </button>
+    <p class="upb__note" data-upb-note>Lo sconto si applica da solo nel carrello.</p>
+  </div>
+</div>
+
+<style>
+  /* En esta ficha manda el selector de lotes: se esconden el selector de
+     variantes de siempre, el boton de comprar y la barra fija de abajo,
+     para que no haya dos sitios distintos donde añadir al carrito. */
+  .product-details .variant-option,
+  .product-details variant-picker,
+  .product-details .buy-buttons-block,
+  .sticky-add-to-cart { display: none !important; }
+
+  .upb{--rosso:#b3202f;--oro:#c9a35c;--crema:#fdf7ee;--linea:#e3dcd2;
+    font-family:inherit;margin:14px 0 4px;display:grid;gap:9px}
+  .upb__lead{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;color:#8a7f72}
+
+  .upb__opt{position:relative;display:block;border:1.5px solid var(--linea);
+    border-radius:10px;padding:13px 14px;cursor:pointer;background:#fff;
+    transition:border-color .15s,box-shadow .15s}
+  .upb__opt:hover{border-color:#c9bfb0}
+  .upb__opt:has(input:checked){border-color:#1d1d1d;box-shadow:0 0 0 1px #1d1d1d}
+  .upb__opt--top{border-color:var(--oro);background:var(--crema)}
+  .upb__opt--top:has(input:checked){border-color:var(--rosso);box-shadow:0 0 0 1.5px var(--rosso)}
+
+  .upb__flag{position:absolute;top:-11px;right:12px;background:var(--rosso);color:#fff;
+    font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  .upb__head{display:flex;align-items:center;gap:11px}
+  .upb__radio{flex:none;width:19px;height:19px;border:2px solid #b9b0a4;border-radius:50%;
+    position:relative;transition:border-color .15s}
+  .upb__opt:has(input:checked) .upb__radio{border-color:#1d1d1d}
+  .upb__opt:has(input:checked) .upb__radio::after{content:'';position:absolute;inset:3px;
+    border-radius:50%;background:#1d1d1d}
+  .upb__opt--top:has(input:checked) .upb__radio{border-color:var(--rosso)}
+  .upb__opt--top:has(input:checked) .upb__radio::after{background:var(--rosso)}
+
+  .upb__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .upb__name{font-size:16px;font-weight:700;line-height:1.15;color:#1d1d1d}
+  .upb__sub{font-size:12.5px;color:#7d7368;line-height:1.3}
+  .upb__sub--hot{color:var(--rosso);font-weight:600}
+
+  .upb__prices{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+  .upb__now{font-size:17px;font-weight:800;color:#1d1d1d;white-space:nowrap}
+  .upb__opt--top .upb__now{color:var(--rosso)}
+  .upb__was{font-size:12.5px;color:#9b9186;text-decoration-color:#c5bcb0;white-space:nowrap}
+
+  .upb__urg{display:none;align-items:center;gap:7px;margin-top:11px;
+    background:#fff;border:1px solid #efd9b8;border-radius:7px;padding:7px 10px;
+    font-size:12.5px;color:#8a5a22;font-weight:600}
+  .upb__urg svg{width:15px;height:15px;flex:none;color:var(--rosso)}
+  .upb__urg b{font-variant-numeric:tabular-nums;color:var(--rosso)}
+  .upb__opt--top:has(input:checked) .upb__urg{display:flex}
+
+  .upb__rows{display:none;margin-top:12px;padding-top:12px;
+    border-top:1px dashed var(--linea);gap:8px}
+  .upb__opt:has(input:checked) .upb__rows{display:grid}
+
+  .upb__row{display:grid;grid-template-columns:40px 1fr 92px;align-items:center;gap:8px}
+  .upb__thumb{width:40px;height:40px;border-radius:6px;object-fit:cover;
+    background:#f3efe9;border:1px solid var(--linea)}
+  .upb__row select{width:100%;height:40px;padding:0 26px 0 10px;border:1px solid #cdc4b8;
+    border-radius:6px;background:#fff;font-size:13.5px;color:#1d1d1d;appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center;background-size:15px}
+  .upb__row select:focus{outline:2px solid #1d1d1d;outline-offset:1px}
+  .upb__free{grid-column:1/-1;margin:2px 0 0;font-size:12px;font-weight:700;
+    color:var(--rosso);letter-spacing:.02em}
+
+  .upb__foot{margin-top:4px}
+  .upb__tot{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+  .upb__tot-lbl{font-size:12.5px;color:#7d7368;font-weight:600}
+  .upb__tot-now{font-size:21px;font-weight:800;color:#1d1d1d}
+  .upb__tot-was{font-size:14px;color:#9b9186;text-decoration-color:#c5bcb0}
+  .upb__cta{width:100%;min-height:52px;border:0;border-radius:10px;background:#1d1d1d;
+    color:#fff;font-size:15px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    cursor:pointer;transition:background .15s,transform .05s}
+  .upb__cta:hover{background:#000}
+  .upb__cta:active{transform:translateY(1px)}
+  .upb__cta[disabled]{opacity:.6;cursor:default}
+  .upb__note{margin:7px 0 0;font-size:11.5px;color:#8a7f72;text-align:center}
+
+  @media(max-width:420px){
+    .upb__name{font-size:15px}
+    .upb__now{font-size:16px}
+    .upb__row{grid-template-columns:36px 1fr 80px}
+    .upb__thumb{width:36px;height:36px}
+    .upb__flag{right:8px;font-size:10px}
+  }
+</style>
+
+<script>
+(() => {
+  const root = document.querySelector('[data-upb]');
+  if (!root || root.dataset.upbReady === '1') return;
+  root.dataset.upbReady = '1';
+
+  const data = JSON.parse(root.querySelector('[data-upb-data]').textContent);
+  const money = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
+
+  // Precios por lote, calculados en Liquid y traidos aqui para el total.
+  const TIER = {
+    1: { p: {{ upb_p1 }}, c: {{ upb_c1 }}, n: 1 },
+    2: { p: {{ upb_p2 }}, c: {{ upb_c2 }}, n: 2 },
+    5: { p: {{ upb_p5 }}, c: {{ upb_c5 }}, n: 5 }
+  };
+
+  const imgFor = (color) => {
+    const v = data.variants.find(v => v.c === color && v.img);
+    return v ? v.img : '';
+  };
+
+  const buildRows = (tier) => {
+    const box = root.querySelector('[data-upb-rows="' + tier + '"]');
+    if (!box || box.dataset.built === '1') return;
+    box.dataset.built = '1';
+    const n = TIER[tier].n;
+    for (let i = 0; i < n; i++) {
+      const row = document.createElement('span');
+      row.className = 'upb__row';
+
+      const img = document.createElement('img');
+      img.className = 'upb__thumb';
+      img.loading = 'lazy';
+      img.alt = '';
+      img.src = imgFor(data.colors[0]);
+
+      const sc = document.createElement('select');
+      sc.setAttribute('aria-label', 'Colore');
+      data.colors.forEach(c => sc.add(new Option(c, c)));
+
+      const ss = document.createElement('select');
+      ss.setAttribute('aria-label', 'Taglia');
+      data.sizes.forEach(s => ss.add(new Option(s, s)));
+
+      sc.addEventListener('change', () => { img.src = imgFor(sc.value); });
+
+      row.append(img, sc, ss);
+      box.append(row);
+
+      // En el lote de cinco, la quinta linea lleva su aviso de regalo.
+      if (tier === 5 && i === n - 1) {
+        const free = document.createElement('p');
+        free.className = 'upb__free';
+        free.textContent = '↑ Questo è il tuo regalo: te lo scontiamo nel carrello.';
+        box.append(free);
+      }
+    }
+  };
+
+  const refresh = () => {
+    const tier = root.querySelector('input[name="upb-tier"]:checked').value;
+    buildRows(tier);
+    root.querySelector('[data-upb-total]').textContent = money(TIER[tier].p);
+    root.querySelector('[data-upb-twas]').textContent = money(TIER[tier].c);
+  };
+
+  root.querySelectorAll('input[name="upb-tier"]').forEach(r => {
+    r.addEventListener('change', refresh);
+  });
+  refresh();
+
+  // --- Añadir al carrito ---
+  const btn = root.querySelector('[data-upb-add]');
+  const txt = root.querySelector('[data-upb-cta-txt]');
+  const note = root.querySelector('[data-upb-note]');
+
+  btn.addEventListener('click', async () => {
+    const tier = root.querySelector('input[name="upb-tier"]:checked').value;
+    const rows = root.querySelectorAll('[data-upb-rows="' + tier + '"] .upb__row');
+    const items = [];
+    let falta = false;
+
+    rows.forEach(row => {
+      const [sc, ss] = row.querySelectorAll('select');
+      const v = data.variants.find(v => v.c === sc.value && v.s === ss.value);
+      if (!v || !v.av) { falta = true; return; }
+      items.push({ id: v.id, quantity: 1 });
+    });
+
+    if (falta || items.length !== TIER[tier].n) {
+      note.textContent = 'Scegli colore e taglia per ogni capo.';
+      note.style.color = '#b3202f';
+      return;
+    }
+
+    btn.disabled = true;
+    txt.textContent = 'AGGIUNGO…';
+    try {
+      const r = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ items })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      window.location.href = '/cart';
+    } catch (e) {
+      btn.disabled = false;
+      txt.textContent = 'AGGIUNGI AL CARRELLO';
+      note.textContent = 'Qualcosa è andato storto, riprova.';
+      note.style.color = '#b3202f';
+    }
+  });
+
+  // --- Cuenta atras, la misma que la barra de arriba y la caja de oferta ---
+  const UP_ANCLA = '2026-11-23T00:00:00+01:00';
+  const UP_ORE = 6;
+  const cd = root.querySelector('[data-upb-cd]');
+  if (cd) {
+    const barra = document.querySelector('[data-upbf]');
+    const ancla = new Date((barra && barra.dataset.upbfAncla) || UP_ANCLA).getTime();
+    const ciclo = (parseFloat(barra && barra.dataset.upbfOre) || UP_ORE) * 3600000;
+    if (!isNaN(ancla) && ciclo) {
+      const dd = n => String(n).padStart(2, '0');
+      const tick = () => {
+        const pasado = (((Date.now() - ancla) % ciclo) + ciclo) % ciclo;
+        const t = Math.ceil((ciclo - pasado) / 1000);
+        cd.textContent = dd(Math.floor(t / 3600)) + ':' + dd(Math.floor(t / 60) % 60) + ':' + dd(t % 60);
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+  }
+})();
+</script>
