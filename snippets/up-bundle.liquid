@@ -151,6 +151,13 @@
   .product-details .buy-buttons-block,
   .sticky-add-to-cart { display: none !important; }
 
+  /* El precio de debajo del titulo tambien sobra: cada lote lleva el suyo y
+     el total vuelve a verse en el carrito. Se oculta el bloque de texto que
+     contiene el precio, no el precio suelto, para que no quede su hueco.
+     (El bloque sigue en la plantilla; esto solo lo esconde en esta ficha.) */
+  .product-details .text-block:has([ref="priceContainer"]),
+  .product-details .text-block:has(> .tax-note) { display: none !important; }
+
   .upb{--rosso:#b3202f;--oro:#c9a35c;--crema:#fdf7ee;--linea:#e3dcd2;
     font-family:inherit;margin:14px 0 4px;display:grid;gap:9px}
   .upb__lead{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.1em;
