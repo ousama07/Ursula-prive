@@ -367,10 +367,20 @@
         "padding-block-start": 32,
         "padding-block-end": 32
       }
+    },
+    "up_garanzie": {
+      "type": "custom-liquid",
+      "name": "Garanzie",
+      "settings": {
+        "custom_liquid": "{% render 'up-garanzie' %}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
     "section",
-    "main"
+    "main",
+    "up_garanzie"
   ]
 }
