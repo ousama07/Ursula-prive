@@ -16,7 +16,7 @@
           "type": "image",
           "name": "t:names.image",
           "settings": {
-            "image": "shopify://shop_images/Gemini_Generated_Image_e10f74e10f74e10f.jpg",
+            "image": "shopify://shop_images/9998202613659560-00729129-e18e-4e36-9135-b9913ed11575-image_task_01M9Y9622KTRKY77K9561GVJG3_0.png",
             "link": "",
             "image_ratio": "landscape",
             "width": "fill",
@@ -373,6 +373,8 @@
       "name": "Garanzie",
       "settings": {
         "custom_liquid": "{% render 'up-garanzie' %}",
+        "background_color": "",
+        "section_width": "page-width",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
