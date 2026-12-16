@@ -743,7 +743,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h3>Potrebbe piacerti <em>anche</em></h3>",
+            "text": "<h3>Prepara i tuoi regali e <em>risparmia di pi\u00f9</em></h3>",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
