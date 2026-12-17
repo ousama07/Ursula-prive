@@ -465,33 +465,6 @@
         "padding-block-end": 24
       }
     },
-    "up_collezioni_fCgErt": {
-      "type": "up-collezioni",
-      "name": "Le nostre collezioni",
-      "settings": {
-        "eyebrow": "Scopri la nostra selezione",
-        "heading": "Le nostre collezioni",
-        "uomo_label": "Uomo",
-        "uomo_link": "",
-        "uomo_collections": [
-          "uomo"
-        ],
-        "donna_label": "Donna",
-        "donna_link": "",
-        "donna_collections": [
-          "mosaicos",
-          "completi-3-pezzi",
-          "conjuntos-americanas",
-          "vestidos",
-          "jerseys",
-          "calzado",
-          "bolsos",
-          "joyeria"
-        ],
-        "padding-block-start": 48,
-        "padding-block-end": 64
-      }
-    },
     "collection_list_xpBxCm": {
       "type": "collection-list",
       "blocks": {
@@ -741,7 +714,6 @@
     "hero_iLBwPd",
     "product_list_EDUBdR",
     "up_reviews_home",
-    "up_collezioni_fCgErt",
     "collection_list_xpBxCm",
     "media_with_content_LfPdEJ",
     "up_faq_home"
