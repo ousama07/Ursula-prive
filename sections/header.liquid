@@ -1232,6 +1232,13 @@
     font-family: var(--menu-localization-font);
     font-size: var(--menu-localization-font-size);
   }
+
+  /* Ursula Privee: fuera el icono de cuenta del encabezado.
+     Los pedidos siguen funcionando igual; solo se oculta el acceso. */
+  .header-actions__action.account-button,
+  .header-actions__action:has(shopify-account) {
+    display: none !important;
+  }
 {% endstylesheet %}
 
 {% unless request.design_mode %}
