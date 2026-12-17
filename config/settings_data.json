@@ -38,6 +38,7 @@
     "palette_secondary_button_text": "{{ settings.color_palette.background }}",
     "palette_secondary_button_border": "{{ settings.color_palette.foreground }}",
     "secondary_button_border_width": 0,
+    "button_text_case_secondary": "uppercase",
     "cart_type": "drawer",
     "cart_price_font": "subheading",
     "show_cart_note": false,
