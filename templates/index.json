@@ -572,7 +572,7 @@
         "padding-block-end": 64
       }
     },
-    "media_with_content_LfPdEJ": {
+    "media_with_content_cKgpfX": {
       "type": "media-with-content",
       "blocks": {
         "media": {
@@ -596,22 +596,56 @@
           "settings": {
             "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "center",
-            "gap": 14
+            "gap": 24
           },
           "blocks": {
-            "custom_liquid_zVEwb9": {
+            "custom_liquid_qYkLz9": {
               "type": "custom-liquid",
               "name": "t:names.custom_liquid",
               "settings": {
-                "custom_liquid": ""
+                "custom_liquid": "{%- doc -%}\n  Úrsula Privée · \"La nostra storia\".\n  El relato completo vive en /pages/nuestra-historia.\n{%- enddoc -%}\n{%- liquid\n  assign ua_t1 = settings.up_story_title_1 | default: 'La nostra'\n  assign ua_t2 = settings.up_story_title_2 | default: 'storia'\n  assign ua_e = settings.up_story_eyebrow | default: 'Chi siamo'\n  assign ua_q = settings.up_story_quote | default: \"Dietro ogni acquisto c'è sempre una persona.\"\n\n  capture ua_body\n    echo '<p>Da <strong>42 anni</strong>, il piccolo negozio di famiglia Úrsula Privée porta avanti un sogno nato a Roma nel 1984, quando mia nonna Úrsula, a soli 22 anni, iniziò tutto con una semplice macchina da cucire.</p>'\n    echo '<p>Quel piccolo progetto è diventato una storia condivisa da <strong>tre generazioni</strong>: mia nonna, mia madre e io.</p>'\n    echo '<p>Oggi, però, il nostro sogno rischia di finire. Dopo un <strong>furto che ci ha portato via anche la macchina da cucire di mia nonna</strong>, le difficoltà economiche e il peso crescente dei costi, ci troviamo costretti ad affrontare la <strong>chiusura del negozio</strong> e una difficile liquidazione delle ultime collezioni.</p>'\n    echo '<p>In questo periodo natalizio, mentre le famiglie si riuniscono e si condividono momenti speciali, noi stiamo cercando di salvare ciò che resta di una storia costruita con sacrifici e amore.</p>'\n    echo '<p><strong>Ogni acquisto può essere molto più di un semplice regalo: può diventare un gesto concreto di sostegno per una piccola famiglia italiana che non vuole vedere svanire 42 anni di storia.</strong></p>'\n    echo \"<p>Vorremmo raccontarti perché siamo arrivati fin qui, cosa è successo alla nostra famiglia e perché questo Natale potrebbe essere l'ultimo per il negozio di Úrsula.</p>\"\n  endcapture\n\n  assign ua_txt = ua_t1 | append: ua_t2 | append: ua_q\n-%}\n<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&text={{ ua_txt | url_encode }}&display=swap\" media=\"print\" onload=\"this.media='all'\">\n<div class=\"uat\">\n  <p class=\"uat-e\">{{ ua_e }}</p>\n  <h2>{{ ua_t1 }} <em>{{ ua_t2 }}</em></h2>\n  <div class=\"uat-b\">{{ ua_body }}</div>\n  <p class=\"uat-q\">{{ ua_q }}</p>\n</div>\n<style>\n  .uat {\n    --k: #000000;\n    --m: #000000;\n    --f: 'Cormorant Garamond', Georgia, serif;\n    max-width: 440px;\n    color: var(--k);\n    text-align: left;\n  }\n  .uat-e {\n    display: flex;\n    align-items: center;\n    gap: 12px;\n    margin: 0 0 12px;\n    font-size: 11px;\n    letter-spacing: .32em;\n    text-transform: uppercase;\n    color: var(--m);\n  }\n  .uat-e:before {\n    content: '';\n    width: 28px;\n    height: 1px;\n    background: currentColor;\n  }\n  .uat h2 {\n    margin: 0 0 18px;\n    font: 300 clamp(2.4rem,4vw,3.6rem)/1 var(--f);\n    color: var(--k);\n    word-break: normal;\n    overflow-wrap: normal;\n  }\n  .uat-b p,\n  .uat p,\n  .uat strong {\n    margin: 0 0 12px;\n    font-size: 15px;\n    line-height: 1.7;\n    color: #000000;\n  }\n  .uat-b p:last-child {\n    margin-bottom: 0;\n  }\n  .uat .uat-q {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    margin: 20px 0 0;\n    font: italic 400 1.35rem/1.2 var(--f);\n    color: var(--k);\n  }\n  .uat-q:before {\n    content: '';\n    flex: none;\n    width: 28px;\n    height: 1px;\n    background: currentColor;\n  }\n</style>"
               },
               "blocks": {}
             },
-            "text_Hf79zK": {
+            "custom_liquid_WnLy8y": {
+              "type": "custom-liquid",
+              "name": "La nostra storia",
+              "disabled": true,
+              "settings": {
+                "custom_liquid": "{% render 'up-story' %}"
+              },
+              "blocks": {}
+            },
+            "image_DB4EVn": {
+              "type": "image",
+              "name": "t:names.image",
+              "disabled": true,
+              "settings": {
+                "link": "",
+                "image_ratio": "adapt",
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_iPXB4E": {
               "type": "text",
               "name": "t:names.heading",
+              "disabled": true,
               "settings": {
-                "text": "<h2><strong>La nostra storia</strong></h2>",
+                "text": "<h2>Essenziali di produttività</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -633,10 +667,11 @@
               },
               "blocks": {}
             },
-            "text_jxGhdJ": {
+            "text_tLwEht": {
               "type": "text",
+              "disabled": true,
               "settings": {
-                "text": "<p>Ci sono storie che nascono da un sogno. Altre nascono dal bisogno di sopravvivere. La nostra è nata da entrambe le cose.</p><p>Per capire perché oggi ci costa così tanto scrivere queste parole, dobbiamo tornare là dove tutto ha avuto inizio: <strong>ROMA, 1984.</strong></p><p>La nostra storia porta il nome di una donna: <strong>URSULA, MIA NONNA.</strong></p><p>A soli 22 anni, dopo un'infanzia segnata dalla perdita dei genitori, dalla solitudine e da una giovinezza piena di difficoltà, Ursula aveva ben poco. Aveva conosciuto da vicino la povertà e sapeva cosa significasse lottare ogni giorno anche solo per riuscire a portare a casa un pezzo di pane.</p><p>Ma c'era qualcosa che nessuno avrebbe mai potuto portarle via: <strong>LA VOGLIA DI ANDARE AVANTI.</strong></p><p>Con i pochi risparmi che era riuscita a mettere da parte, prese una decisione che avrebbe cambiato per sempre il destino della nostra famiglia. Acquistò una <strong>MACCHINA DA CUCIRE ITALIANA</strong> e, grazie a quella, iniziò a costruire ciò che, anni dopo, sarebbe diventato il nostro piccolo negozio di famiglia.</p><p>Quella macchina rappresentava molto più di un semplice strumento di lavoro. Era la sua prima opportunità, il suo sostentamento e l'inizio di una vita diversa. Ogni punto raccontava ore di fatica, sacrifici silenziosi e la speranza che, un giorno, le cose potessero finalmente andare meglio.</p><p>Poco alla volta arrivarono le prime clienti. Grazie alla fiducia, all'affetto e al lavoro di ogni giorno, quel piccolo negozio nelle strade di Roma cominciò a crescere.</p><p>Con il passare degli anni nacque sua figlia, mia madre, che crebbe tra abiti, tessuti e quelle stesse mura. Da sua madre imparò che un'attività non si costruisce soltanto vendendo vestiti, ma prendendosi cura delle persone che varcano la porta e mettendo il cuore in ogni piccolo dettaglio.</p><p>Anni dopo, mia madre trasmise a me quella stessa passione, coinvolgendomi in questo progetto familiare.</p><p>Così, quasi senza rendercene conto, ciò che era iniziato con una giovane orfana di appena 22 anni si trasformò in una storia condivisa da <strong>TRE GENERAZIONI.</strong></p><p><strong>MA CI SONO MOMENTI NELLA VITA IN CUI, PER QUANTO SI POSSA LOTTARE, LE CIRCOSTANZE FINISCONO PER ESSERE PIÙ FORTI DI NOI.</strong></p><p>Pochi giorni fa, il nostro negozio ha subito uno dei colpi più dolorosi della sua intera storia.</p><p>Durante i disordini e le manifestazioni che hanno interessato Roma, il nostro punto vendita è stato preso di mira dai ladri. Hanno distrutto la vetrina e portato via numerosi oggetti di valore.</p><p>Eppure, tra tutto ciò che è scomparso, c'era qualcosa che non potremo mai sostituire.</p><p>Hanno portato via quella <strong>MACCHINA DA CUCIRE ITALIANA</strong> che mia nonna aveva acquistato nel 1984, dopo anni di povertà e sofferenze. La stessa macchina con cui aveva guadagnato i suoi primi soldi e che, in un modo o nell'altro, aveva contribuito a mantenere tre generazioni della nostra famiglia.</p><p>Per chiunque altro poteva essere soltanto una vecchia macchina da cucire. Per noi rappresentava le nostre origini. Rappresentava mia nonna. <strong>RAPPRESENTAVA L'INIZIO DI TUTTO.</strong></p><p>E, purtroppo, questo duro colpo è arrivato nel momento peggiore possibile.</p><p>La situazione economica, gli elevati costi necessari per mantenere un piccolo negozio e il peso fiscale che grava sulle piccole attività in Italia hanno reso ormai quasi impossibile proseguire il nostro percorso.</p><p>Roma è cambiata. Per le piccole attività a conduzione familiare è diventato sempre più difficile sopravvivere e competere con le grandi aziende e con le attività legate principalmente al turismo.</p><p>Abbiamo lottato, cercato alternative e provato in ogni modo a trovare una soluzione. Ma, dopo tutti questi anni, siamo arrivati al punto di dover accettare qualcosa che non avremmo mai immaginato di dire:</p><h1><strong>IL NEGOZIO DI URSULA DEVE CHIUDERE LE SUE PORTE.</strong></h1><p>Non è una decisione che abbiamo preso a cuor leggero. Dietro ci sono <strong>42 ANNI DI RICORDI</strong>, migliaia di clienti, innumerevoli giornate di lavoro e tre generazioni di una famiglia che ha dedicato gran parte della propria vita a questa piccola attività.</p><p>Per questo abbiamo deciso di avviare una <strong>LIQUIDAZIONE TOTALE DELLE RIMANENZE</strong> attraverso il nostro sito web, con sconti speciali per vendere gli ultimi capi e riuscire a far fronte ai debiti e agli impegni economici ancora in sospeso prima della chiusura definitiva.</p><h2><strong>QUESTO NATALE, PIÙ CHE MAI, ABBIAMO BISOGNO DEL VOSTRO SOSTEGNO.</strong></h2><p>Il Natale è un momento speciale. È il periodo in cui le famiglie si riuniscono, si riscoprono i legami più importanti e si ricordano quei valori che, durante tutto il resto dell'anno, a volte rischiamo di dimenticare.</p><p>È il momento di pensare alle persone che amiamo, di tendere una mano a chi sta attraversando un periodo difficile e di ricordare che <strong>ANCHE I GESTI PIÙ PICCOLI POSSONO FARE UNA GRANDE DIFFERENZA.</strong></p><p>Per la nostra famiglia, quest'anno il Natale ha un significato diverso.</p><p>Mentre tante persone si preparano a vivere queste feste insieme ai propri cari, noi ci troviamo a lottare per salvare ciò che resta di una storia iniziata 42 anni fa. Una storia che non appartiene soltanto a noi, ma anche a tutte le persone che, generazione dopo generazione, hanno fatto parte del nostro piccolo negozio.</p><p>Per questo vorremmo chiedervi una cosa, con il cuore in mano.</p><p><strong>SE IN QUESTE FESTIVITÀ AVETE PENSATO DI ACQUISTARE UN CAPO D'ABBIGLIAMENTO PER VOI O PER UNA PERSONA CARA, VI CHIEDIAMO DI PRENDERE IN CONSIDERAZIONE IL NOSTRO PICCOLO NEGOZIO.</strong></p><p>Scegliere uno dei nostri capi non significherà soltanto acquistare un vestito. Significherà anche <strong>SOSTENERE UNA PICCOLA ATTIVITÀ ITALIANA A CONDUZIONE FAMILIARE</strong>, aiutare tre generazioni che hanno dedicato la propria vita a questo progetto e darci una mano concreta ad affrontare il momento più difficile della nostra storia.</p><p>Ogni ordine ci aiuterà a vendere le rimanenze, affrontare i debiti accumulati e concludere questo percorso con un po' più di serenità.</p><p>Non vi chiediamo di comprare per pietà. Vi chiediamo soltanto di conoscere la nostra storia e, se trovate qualcosa che vi piace, di ricordarvi che dietro questo piccolo negozio ci sono persone, sacrifici e una famiglia che sta cercando di non perdere tutto ciò che ha costruito.</p><p>In un periodo dell'anno in cui si parla tanto di <strong>SOLIDARIETÀ, GENEROSITÀ E FAMIGLIA</strong>, il vostro sostegno potrebbe significare davvero moltissimo per noi.</p><p>Non vogliamo che questa storia si concluda senza prima ringraziare tutte le persone che, nel corso degli anni, hanno riposto la propria fiducia in noi, hanno varcato la porta del nostro negozio, ci hanno consigliato ad altre persone o sono diventate parte della nostra piccola famiglia.</p><p>Se anche tu hai acquistato uno dei nostri capi, vogliamo che tu sappia che dietro ogni acquisto c'era molto più di una semplice vendita. C'erano una storia, tanti sacrifici e il lavoro di una famiglia che ha costruito tutto partendo da zero.</p><p>Oggi, <strong>OGNI ACQUISTO RAPPRESENTA UN PICCOLO AIUTO IN QUEST'ULTIMO CAPITOLO DELLA NOSTRA STORIA.</strong></p><p>Avremmo voluto un finale diverso. Avremmo voluto che quella ragazza che aveva iniziato con una semplice macchina da cucire potesse vedere fino a dove è arrivato il suo sogno.</p><p>Ma la vita non sempre ci permette di scegliere come finiscono le nostre storie.</p><p><strong>URSULA HA INIZIATO CON UNA MACCHINA DA CUCIRE, UN ENORME BISOGNO DI ANDARE AVANTI E UN SOGNO. PER 42 ANNI, QUEL SOGNO CI HA DATO DA VIVERE, CI HA UNITI E CI HA PERMESSO DI COSTRUIRE QUALCOSA INSIEME.</strong></p><p>Oggi è arrivato il momento di salutarci.</p><p>A nostra nonna, a nostra madre, alla nostra famiglia e a tutte le persone che hanno reso possibile questo cammino: grazie.</p><p>E a te, che sei arrivato fino alla fine di questa storia, vogliamo chiedere di portare con te un piccolo pensiero: dietro ogni piccola attività familiare c'è spesso una storia che merita di essere ascoltata, sostenuta e ricordata.</p><p><strong>FORSE QUESTO SARÀ IL NOSTRO ULTIMO NATALE DIETRO LE PORTE DEL NEGOZIO DI URSULA. MA CON IL VOSTRO AIUTO, SPERIAMO DI POTER CHIUDERE QUESTO CAPITOLO SAPENDO CHE IL NOSTRO SOGNO NON È STATO DIMENTICATO.</strong></p><p>Ti auguriamo un Natale pieno di amore, serenità e momenti preziosi insieme alle persone che ami.</p><p>Grazie di cuore per averci ascoltato, per averci sostenuto e per ogni piccolo gesto che vorrai dedicarci.</p><p>Con tutto il nostro affetto,</p><p><strong>LA FAMIGLIA ÚRSULA PRIVÉE.</strong></p><p><em>1984 – 2026. Una storia di famiglia, tre generazioni e 42 anni di ricordi.</em></p>",
+                "text": "<p>Oggetti che si affiancano ai tuoi strumenti digitali per permetterti di concentrarti sul lavoro più importante.</p>",
                 "width": "fit-content",
                 "max_width": "narrow",
                 "alignment": "left",
@@ -658,7 +693,7 @@
               },
               "blocks": {}
             },
-            "button_zg4nUF": {
+            "button_6QxhaV": {
               "type": "button",
               "disabled": true,
               "settings": {
@@ -679,21 +714,23 @@
             }
           },
           "block_order": [
-            "custom_liquid_zVEwb9",
-            "text_Hf79zK",
-            "text_jxGhdJ",
-            "button_zg4nUF"
+            "custom_liquid_qYkLz9",
+            "custom_liquid_WnLy8y",
+            "image_DB4EVn",
+            "text_iPXB4E",
+            "text_tLwEht",
+            "button_6QxhaV"
           ]
         }
       },
       "name": "t:names.media_with_text",
       "settings": {
         "media_position": "left",
-        "media_width": "wide",
-        "media_height": "auto",
+        "media_width": "medium",
+        "media_height": "50svh",
         "section_width": "page-width",
         "extend_media": true,
-        "background_color": "{{ settings.color_palette.foreground }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
@@ -715,7 +752,7 @@
     "product_list_EDUBdR",
     "up_reviews_home",
     "collection_list_xpBxCm",
-    "media_with_content_LfPdEJ",
+    "media_with_content_cKgpfX",
     "up_faq_home"
   ]
 }
