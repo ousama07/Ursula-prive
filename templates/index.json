@@ -437,7 +437,7 @@
         "layout_type": "depth_carousel",
         "initial_product": "the-willow-soft-knit-turtleneck-jumper",
         "carousel_on_mobile": false,
-        "max_products": 10,
+        "max_products": 28,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
