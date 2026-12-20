@@ -63,6 +63,28 @@
     endif
   endif
 
+  # FAMILIA: MAGLIONI NORDICI
+  # Los 33 maglioni nordici comparten plantilla con los de la coleccion
+  # 'jerseys', que es la que fija el ajuste "Coleccion" de la seccion. Sin
+  # esta regla, en la ficha de un nordico saldrian recomendados los jerseys
+  # de la otra coleccion. Aqui se detecta por COLECCION (no por etiqueta:
+  # estos productos no traen una propia) y el carrusel enseña entonces los
+  # otros nordicos. Son 33, de sobra para llenarlo sin relleno externo.
+  if ups_fam == false
+    for ups_c_nord in ups_cur.collections
+      if ups_c_nord.handle == 'maglioni-nordici'
+        assign ups_fam_col = collections['maglioni-nordici']
+        if ups_fam_col.products_count > 1
+          assign ups_col = ups_fam_col
+          assign ups_col2 = blank
+          assign ups_strict = true
+          assign ups_fam = true
+        endif
+        break
+      endif
+    endfor
+  endif
+
   # 2. Deteccion automatica por categoria
   if ups_col == blank
     capture ups_cat
